@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIG Investment Report — Figma | FTA Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Questrial&family=Quicksand:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --green:#145A22;--dark-green:#0A3A14;--forest:#243D27;--gold:#FCC55B;--gold-deep:#e0a838;
+  --beige:#EDE8E0;--beige-card:#f6f3ed;--ink:#23241f;--muted:#5d6155;--red:#a8341f;--line:#d8d1c4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Quicksand',sans-serif;background:var(--beige);color:var(--ink);line-height:1.65;font-size:15.5px}
+a{color:var(--green);font-weight:600;text-decoration:none;border-bottom:1px dotted var(--green)}
+a:hover{color:var(--gold-deep);border-color:var(--gold-deep)}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:262px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;background:linear-gradient(180deg,#071f0b,#0A3A14 40%,#145A22);border-right:3px solid var(--gold);color:#fff;padding:28px 20px}
+.brand{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:28px;font-weight:600;color:var(--gold);line-height:1.1}
+.brand small{display:block;font-family:'Questrial',sans-serif;font-style:normal;font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:#cfe3d1;margin-top:6px}
+.ticker-box{margin:22px 0;background:rgba(255,255,255,.07);border:1px solid rgba(252,197,91,.45);border-radius:12px;padding:14px}
+.ticker-box .sym{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--gold)}
+.ticker-box .nm{font-size:12px;color:#d7e6d9}
+.ticker-box .px{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:600;margin-top:6px}
+.ticker-box .chg{font-family:'JetBrains Mono',monospace;font-size:12px;color:#9fe0a9}
+.nav a{display:flex;gap:10px;align-items:center;color:#e8f1e9;border:none;font-weight:500;font-size:13.5px;padding:7px 8px;border-radius:8px;margin-bottom:2px}
+.nav a:hover{background:rgba(252,197,91,.15);color:var(--gold)}
+.nav .n{font-family:'JetBrains Mono',monospace;font-size:11px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(252,197,91,.6);border-radius:6px;color:var(--gold);flex-shrink:0}
+.side-foot{margin-top:20px;font-size:11px;color:#b8cdb9;line-height:1.5}
+.main{flex:1;min-width:0}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--dark-green),var(--green) 60%);color:#fff;padding:54px 48px 46px;border-bottom:4px solid var(--gold)}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(252,197,91,.35),rgba(252,197,91,0) 70%)}
+.hero .eyebrow{font-family:'Questrial',sans-serif;letter-spacing:3px;text-transform:uppercase;font-size:12px;color:var(--gold)}
+.hero h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:48px;line-height:1.08;margin:10px 0 12px;max-width:820px;position:relative;z-index:1}
+.hero p{max-width:760px;color:#e3efe4;font-size:16px;position:relative;z-index:1}
+.verdict{display:inline-flex;gap:12px;align-items:center;margin-top:20px;background:var(--gold);color:var(--dark-green);font-family:'Questrial',sans-serif;text-transform:uppercase;letter-spacing:1.5px;font-size:13px;font-weight:700;padding:9px 18px;border-radius:999px;position:relative;z-index:1}
+.verdict .score{font-family:'JetBrains Mono',monospace;background:var(--dark-green);color:var(--gold);padding:3px 10px;border-radius:999px}
+.hero .meta{margin-top:16px;font-size:12.5px;color:#cfe3d1;position:relative;z-index:1}
+.kpi-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:18px 48px;background:var(--beige)}
+.kpi{background:var(--beige-card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .l{font-family:'Questrial',sans-serif;text-transform:uppercase;letter-spacing:1.2px;font-size:10.5px;color:var(--muted)}
+.kpi .v{font-family:'JetBrains Mono',monospace;font-size:21px;font-weight:600;color:var(--green);margin-top:2px}
+.kpi .s{font-size:11.5px;color:var(--muted)}
+.content{max-width:1080px;margin:0 auto;padding:16px 48px 60px}
+.card{background:var(--beige-card);border:1px solid var(--line);border-radius:14px;margin:22px 0;overflow:hidden;box-shadow:0 2px 10px rgba(10,58,20,.05)}
+.card-h{display:flex;align-items:center;gap:14px;padding:16px 20px;border-left:5px solid var(--green);cursor:pointer;user-select:none;background:linear-gradient(90deg,rgba(20,90,34,.06),transparent)}
+.badge{width:34px;height:34px;border-radius:9px;background:var(--green);color:var(--gold);font-family:'JetBrains Mono',monospace;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.card-h h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:27px;color:var(--dark-green);flex:1;line-height:1.15}
+.chev{font-size:18px;color:var(--green);transition:transform .25s}
+.card.collapsed .chev{transform:rotate(-90deg)}
+.card.collapsed .card-b{display:none}
+.card-b{padding:6px 24px 24px}
+.card-b h3{font-family:'Questrial',sans-serif;text-transform:uppercase;letter-spacing:1.6px;font-size:13px;color:var(--green);margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:5px}
+.card-b p{margin:8px 0}
+.card-b ul{margin:8px 0 8px 22px}
+.card-b li{margin:4px 0}
+.thesis{font-family:'Cormorant Garamond',serif;font-size:24px;line-height:1.35;font-weight:500;border-left:4px solid var(--gold);padding:14px 20px;margin:14px 0;background:rgba(252,197,91,.09);color:var(--dark-green)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.chip{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 13px;min-width:128px;flex:1 1 128px}
+.chip .l{font-family:'Questrial',sans-serif;text-transform:uppercase;letter-spacing:1px;font-size:10px;color:var(--muted)}
+.chip .v{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:600;color:var(--green)}
+.chip .v.neg{color:var(--red)}
+.callout{background:rgba(252,197,91,.14);border:1px solid var(--gold);border-radius:10px;padding:13px 16px;margin:14px 0}
+.callout.note{background:rgba(20,90,34,.07);border-color:rgba(20,90,34,.35)}
+.callout b.t{font-family:'Questrial',sans-serif;text-transform:uppercase;letter-spacing:1.2px;font-size:11.5px;color:var(--dark-green);display:block;margin-bottom:3px}
+.tbl-wrap{overflow-x:auto;margin:12px 0;border-radius:10px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{background:var(--green);color:#fff;font-family:'Questrial',sans-serif;text-transform:uppercase;letter-spacing:.8px;font-size:11px;text-align:left;padding:10px 11px;white-space:nowrap}
+td{padding:9px 11px;border-top:1px solid #ece6db;vertical-align:top}
+tr:nth-child(even) td{background:#faf8f3}
+tr:hover td{background:rgba(252,197,91,.16)}
+td.num{font-family:'JetBrains Mono',monospace;white-space:nowrap}
+.pos{color:var(--green);font-weight:600}.negv{color:var(--red);font-weight:600}
+tr.hl td{background:rgba(20,90,34,.08)!important;font-weight:600}
+.score-pill{font-family:'JetBrains Mono',monospace;font-size:12px;padding:2px 8px;border-radius:999px;background:rgba(20,90,34,.12);color:var(--green);font-weight:700;white-space:nowrap}
+.score-pill.mid{background:rgba(252,197,91,.3);color:#7a5a12}
+.score-pill.low{background:rgba(168,52,31,.12);color:var(--red)}
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.chart-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;cursor:zoom-in;position:relative}
+.chart-box.solo{max-width:420px}
+.chart-box .ct{display:flex;justify-content:space-between;align-items:center;font-family:'Questrial',sans-serif;text-transform:uppercase;letter-spacing:1.2px;font-size:11px;color:var(--dark-green);margin-bottom:6px;gap:8px}
+.zoom{font-size:9.5px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 6px;background:var(--beige-card);white-space:nowrap}
+.chart-box .cv{position:relative;height:160px}
+.chart-src{font-size:10.5px;color:var(--muted);margin-top:4px}
+.modal{position:fixed;inset:0;background:rgba(7,31,11,.78);display:none;align-items:center;justify-content:center;z-index:1000;padding:24px}
+.modal.open{display:flex}
+.modal-box{background:var(--beige-card);border:2px solid var(--gold);border-radius:16px;width:min(1000px,100%);padding:18px 22px;position:relative}
+.modal-box h4{font-family:'Questrial',sans-serif;text-transform:uppercase;letter-spacing:1.5px;color:var(--dark-green);font-size:13px;margin-bottom:10px}
+.modal-close{position:absolute;right:14px;top:10px;background:var(--green);color:var(--gold);border:none;border-radius:8px;width:32px;height:32px;font-size:18px;cursor:pointer}
+.modal-cv{position:relative;height:min(62vh,520px)}
+.scen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+.scen{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;border-top:5px solid var(--gold)}
+.scen.bull{border-top-color:var(--green)}.scen.bear{border-top-color:var(--red)}
+.scen .hd{display:flex;justify-content:space-between;align-items:center}
+.scen .nm{font-family:'Questrial',sans-serif;text-transform:uppercase;letter-spacing:1.4px;font-size:12px;color:var(--muted)}
+.scen .prob{font-family:'JetBrains Mono',monospace;font-size:11.5px;background:var(--beige);border-radius:999px;padding:2px 9px;font-weight:600}
+.scen .pt{font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:700;color:var(--green);margin:6px 0 2px}
+.scen.bear .pt{color:var(--red)}.scen.base .pt{color:#9a6c10}
+.scen .ud{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)}
+.scen ul{margin:8px 0 0 18px;font-size:13.5px}
+.horizon{font-family:'Questrial',sans-serif;text-transform:uppercase;letter-spacing:2px;font-size:12.5px;color:var(--dark-green);margin-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.horizon span.w{font-family:'JetBrains Mono',monospace;letter-spacing:0;color:var(--green);font-weight:700}
+.risk{background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:14px 16px;margin:12px 0}
+.risk h4{color:var(--red);font-family:'Questrial',sans-serif;font-size:15px;letter-spacing:.5px;margin-bottom:6px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.tag{font-family:'JetBrains Mono',monospace;font-size:11px;padding:2px 9px;border-radius:999px;background:rgba(168,52,31,.09);color:var(--red);border:1px solid rgba(168,52,31,.25)}
+.tag.g{background:rgba(20,90,34,.08);color:var(--green);border-color:rgba(20,90,34,.25)}
+.tag.y{background:rgba(252,197,91,.22);color:#7a5a12;border-color:rgba(224,168,56,.5)}
+.timeline{position:relative;margin:16px 0 6px 8px;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:7px;top:4px;bottom:4px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--green),var(--gold))}
+.tl{position:relative;margin-bottom:18px}
+.tl::before{content:"";position:absolute;left:-28px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--gold);border:3px solid var(--green)}
+.tl .d{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);font-weight:600}
+.tl .e{font-weight:700}
+.tl .x{color:var(--muted);font-size:14px}
+.gl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin:10px 0;scroll-margin-top:20px}
+.gl h4{font-family:'Questrial',sans-serif;color:var(--dark-green);font-size:15px;letter-spacing:.4px}
+.gl .f{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:var(--beige);border-radius:6px;padding:3px 8px;display:inline-block;margin:4px 0}
+.gl .back{font-size:12px;float:right}
+.gl:target{border-color:var(--gold);box-shadow:0 0 0 3px rgba(252,197,91,.4)}
+.foot{font-size:12px;color:var(--muted);text-align:center;margin-top:30px;line-height:1.6}
+@media (max-width:880px){.chart-grid,.scen-grid{grid-template-columns:1fr}.chart-box.solo{max-width:none}}
+@media (max-width:780px){.sidebar{display:none}.kpi-strip{grid-template-columns:repeat(3,1fr);padding:14px 16px}.content{padding:10px 16px 40px}.hero{padding:38px 20px}.hero h1{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand">FTA Research<small>Foundational Trading Academy</small></div>
+  <div class="ticker-box">
+    <div class="sym">FIG</div>
+    <div class="nm">Figma, Inc. · NYSE</div>
+    <div class="px">$17.85</div>
+    <div class="chg">Close Dec 3, 2026 · −50.7% (52 wk)</div>
+  </div>
+  <nav class="nav">
+    <a href="#s1"><span class="n">01</span>Executive Summary</a>
+    <a href="#s2"><span class="n">02</span>Micro &amp; Valuation</a>
+    <a href="#s3"><span class="n">03</span>Moat &amp; Management</a>
+    <a href="#s4"><span class="n">04</span>Financial Deep Dive</a>
+    <a href="#s5"><span class="n">05</span>Earnings Tracker</a>
+    <a href="#s6"><span class="n">06</span>Scenarios</a>
+    <a href="#s7"><span class="n">07</span>Risks &amp; Anti-Thesis</a>
+    <a href="#s8"><span class="n">08</span>Catalyst Timeline</a>
+    <a href="#s9"><span class="n">09</span>Comparable Companies</a>
+    <a href="#s10"><span class="n">10</span>First-Principles KPIs</a>
+    <a href="#s11"><span class="n">11</span>Glossary &amp; Method</a>
+  </nav>
+  <div class="side-foot">Report date: Dec 3, 2026<br>Data through Q3 FY2026 (reported Nov 4, 2026) and the Dec 3, 2026 close. Not investment advice.</div>
+</aside>
+
+<main class="main">
+<header class="hero">
+  <div class="eyebrow">Deep-Dive Equity Research · Software / Design &amp; AI Product Development</div>
+  <h1>Figma: The Market Is Selling an AI Victim. The Ledger Shows an AI Toll Booth.</h1>
+  <p>Revenue is growing 43%, net dollar retention has held above 130% for five straight quarters, and the company holds $3 a share in net cash with no debt. Yet the stock is down 86% from its first-week high and 46% below its $33 IPO level. We think investors are pricing in a disruption that the customer data does not yet show — while underweighting real problems: heavy stock pay, falling gross margin, and a founder who cannot be outvoted.</p>
+  <div class="verdict">Verdict: Contrarian Bull · Conviction <span class="score">6 / 10</span></div>
+  <div class="meta">Price $17.85 (Dec 3, 2026 close) · Market cap ≈ $9.56B · Enterprise value ≈ $7.94B · 52-week range $15.71 – $38.54 · IPO $33 (Jul 31, 2025) · Next report ≈ mid/late Feb 2027</div>
+</header>
+
+<section class="kpi-strip">
+  <div class="kpi"><div class="l">Share Price</div><div class="v">$17.85</div><div class="s">−19% since Q3 print</div></div>
+  <div class="kpi"><div class="l">Market Cap</div><div class="v">$9.56B</div><div class="s">535.6M shares</div></div>
+  <div class="kpi"><div class="l">Revenue Growth YoY</div><div class="v">+43%</div><div class="s">Q3'26 · $391.4M</div></div>
+  <div class="kpi"><div class="l">FCF (TTM)</div><div class="v">$224M</div><div class="s">16% margin · 2.3% yield</div></div>
+  <div class="kpi"><div class="l">EV / FY26 Sales</div><div class="v">5.3×</div><div class="s">P/S TTM 6.8× · "Aware"</div></div>
+  <div class="kpi"><div class="l">Analyst PT</div><div class="v">$27.41</div><div class="s">16 analysts · 5 Buy / 11 Hold</div></div>
+</section>
+
+<div class="content">
+
+<!-- SECTION 1 -->
+<section class="card" id="s1">
+  <div class="card-h"><div class="badge">1</div><h2>Executive Summary &amp; Investment Thesis</h2><span class="chev">▾</span></div>
+  <div class="card-b">
+    <div class="thesis"><b>Bull thesis:</b> The market treats Figma as the design tool AI will replace. The data says AI is making Figma <i>more</i> used. Revenue growth sped up from 38% to 48% before easing to 43%. Customers paying over $10K a year grew 28%. AI credits are now consumed weekly by over 80% of those customers. At about 5.3× <a href="#g-evs">EV/Sales</a> on 2026 revenue, with $1.6B of net cash, the stock prices in a growth collapse. We rate it a <b>contrarian long, conviction 6/10</b>. Our probability-weighted value is about $21 in one year and about $26 in three years. Conviction is capped by heavy <a href="#g-sbc">stock-based pay</a>, shrinking <a href="#g-gm">gross margin</a>, and real AI competition.</div>
+
+    <div class="chips">
+      <div class="chip"><div class="l">Sector</div><div class="v" style="font-size:14px">Software · Design / AI Dev</div></div>
+      <div class="chip"><div class="l">Fwd <a href="#g-pe">P/E</a> (non-GAAP)</div><div class="v">59.5×</div></div>
+      <div class="chip"><div class="l">Q3 Revenue</div><div class="v">$391.4M</div></div>
+      <div class="chip"><div class="l"><a href="#g-ndr">NDR</a></div><div class="v">131%</div></div>
+      <div class="chip"><div class="l">Non-GAAP <a href="#g-gm">GM</a></div><div class="v">82%</div></div>
+      <div class="chip"><div class="l">Non-GAAP Op Mgn</div><div class="v">12%</div></div>
+      <div class="chip"><div class="l"><a href="#g-netcash">Net Cash</a></div><div class="v">$1.62B</div></div>
+      <div class="chip"><div class="l">SBC / Revenue</div><div class="v neg">≈ 41%</div></div>
+    </div>
+
+    <h3>What happened, and why we disagree with the price</h3>
+    <p>Figma listed on July 31, 2025 at $33. It closed its first day at $115.50 and hit $142.92 on August 1. By April 2026 it traded below $17. Three things caused most of the fall: the IPO froth wearing off, the January 27, 2026 lockup expiry, and a run of AI launches that looked like Figma substitutes. Those launches were Google's relaunched Stitch on March 18 (−8%), Anthropic's Claude Design on April 17 (−7%), and a broad software selloff in April. On top of that, Anthropic's product chief Mike Krieger left Figma's board on April 14. The stock fell 15% after Q2 results and 17% after Q3 results, even though both quarters beat the top of guidance by $16–20M.</p>
+    <p>The selloffs after results are the key point. Investors are not selling because the business missed. They are selling because <a href="#g-gm">gross margin</a> is sliding (non-GAAP 92% in Q4'24 to 82% in Q3'26), Q4 guidance implies growth slowing to 33%, and Street estimates for 2027 call for only ~23% growth. Our view is that the slowdown is partly self-inflicted and temporary. In August, management gave customers more AI credits for the same price and covered the AI computing cost of the Figma agent before it launched. It also still faces a hard comparison from 2025 price changes, which fully drops out by Q1 2027. Figma has beaten the top of its own revenue guidance by an average of $14M a quarter. If Q4 does the same, Q4 growth is closer to 38% than 33%.</p>
+
+    <div class="callout"><b class="t">The asymmetry in one line</b>At $17.85, Figma trades at 5.3× this year's sales and about 4.3× consensus 2027 sales. That is close to Atlassian (5.2× at 24% growth) for nearly twice the growth, with 82% gross margin, positive <a href="#g-fcf">free cash flow</a>, and 17% of its market value in net cash. If AI really hollows out design, the stock can still halve. If AI turns Figma into the place where people check and steer AI-built products, today's price looks like the 2026 low.</div>
+  </div>
+</section>
+
+<!-- SECTION 2 -->
+<section class="card" id="s2">
+  <div class="card-h"><div class="badge">2</div><h2>Microeconomic &amp; Valuation Analysis</h2><span class="chev">▾</span></div>
+  <div class="card-b">
+    <h3>Industry &amp; TAM</h3>
+    <p>Figma's S-1 put its <a href="#g-tam">TAM</a> at about <b>$33B</b>. That figure was built from IDC's count of the worldwide software-design workforce (projected at 144M people by 2029) multiplied by Figma's own prices. The narrower "UI/UX design software" market is far smaller: Mordor Intelligence puts it at <b>$2.91B in 2026</b>, rising to <b>$15.07B by 2032</b> (31.5% <a href="#g-cagr">CAGR</a>). Figma's ~$1.5B revenue run-rate is already about half that narrow market. So the investment case rests on the wider view: Figma has to sell to developers, product managers, marketers and AI agents, not only designers. The data supports that shift. About 1M people use the Figma MCP server weekly, about half of new Pro teams adopted it in Q3, and paid customers grew 54% to roughly 690,000 by Q1'26.</p>
+    <div class="chart-grid">
+      <div class="chart-box" data-chart="tam" data-title="UI/UX design software market ($B) — Mordor Intelligence"><div class="ct">UI/UX Software Market ($B) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">2026 and 2032 are Mordor figures; middle years are interpolated at a 31.45% CAGR.</div></div>
+      <div class="chart-box" data-chart="mcap" data-title="Market cap vs peers ($B, Dec 3, 2026)"><div class="ct">Market Cap vs Peers ($B) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Source: stockanalysis.com, Dec 3, 2026 close. Log scale.</div></div>
+    </div>
+
+    <h3>Valuation: P/S scale &amp; multiples</h3>
+    <p>On trailing sales Figma trades at <b>6.8× <a href="#g-ps">P/S</a></b>, which sits in the <b>"Aware" (4–8×)</b> band of our <a href="#g-psscale">P/S scale</a>. It was "Euphoric" (above 30×) in August 2025 and 26× at the end of Q3'25. On forward numbers it trades at 5.5× sales, 5.3× EV/FY26 sales, and 35× <a href="#g-ev">EV</a>/FCF. On non-GAAP EPS of about $0.30 for 2026, it trades at 59.5× <a href="#g-fpe">forward P/E</a>. The GAAP P/E is not meaningful because GAAP net loss is $562M over the last twelve months, mostly from stock-based pay. In short: cheap on sales, expensive on earnings, fair on cash flow before stock pay.</p>
+    <div class="chart-grid">
+      <div class="chart-box" data-chart="psHist" data-title="P/S ratio at quarter-end vs today"><div class="ct">P/S Compression Since IPO <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Quarter-end P/S per stockanalysis; "Now" = Dec 3, 2026.</div></div>
+      <div class="chart-box" data-chart="price" data-title="FIG monthly close since IPO ($)"><div class="ct">Monthly Close Since IPO ($) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Source: Tradier monthly bars. IPO $33.</div></div>
+    </div>
+
+    <h3>Ownership, insiders &amp; short interest</h3>
+    <ul>
+      <li><b>Ownership:</b> insiders own about 14.5% and institutions about 49.6%. The free float is only 312M of 536M shares.</li>
+      <li><b>Q3'26 <a href="#g-13f">13F</a> filings (aggregator data):</b>
+        <ul>
+          <li>Buyers: T. Rowe Price +74% to 29.5M shares, BlackRock +101%, Two Sigma +39%, D.E. Shaw +226%, and Atreides with a new 12.8M-share position.</li>
+          <li>Sellers: early VC backers trimmed (Greylock −45%, Sequoia −15%, Index −5%), and Fidelity cut 69%.</li>
+          <li>Net effect: long-only and multi-strategy funds are taking over from the original VCs.</li>
+        </ul></li>
+      <li><b>Insider buying:</b>
+        <ul>
+          <li>Director Andrew Reed (Sequoia) bought <b>1.47M shares for about $36.5M</b> at $24.30–25.90 on Feb 20–23, 2026. It is the only open-market insider purchase.</li>
+          <li>ARK also added 477K shares on Feb 23.</li>
+        </ul></li>
+      <li><b>Insider selling:</b>
+        <ul>
+          <li>CEO Dylan Field sold about 974K shares (≈$29.6M) under a <a href="#g-10b5">10b5-1</a> plan. Sales were $32.63 in January, $30.79 in February and $25.02 in May.</li>
+          <li>Field also gave up about $46M of stock awards (≈2.4M Class B shares), disclosed Aug 5. That is a meaningful sign of alignment.</li>
+          <li>CFO Melwani sold 381K shares at $25.13 in July and 142K at $17.67 on Nov 18.</li>
+          <li>Kris Rasmussen (former CTO, now Chief Architect) has been the most frequent seller.</li>
+        </ul></li>
+      <li><b><a href="#g-short">Short interest</a>:</b> 29.9M shares, or 9.6% of float and 2.6 days to cover. That is down from 37.1M the month before.</li>
+    </ul>
+    <div class="chart-grid">
+      <div class="chart-box" data-chart="inst" data-title="Q3'26 13F position change by holder (%)"><div class="ct">13F Position Changes, Q3'26 (%) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Source: davemanuel.com aggregator of 13F filings (not checked against each filing).</div></div>
+      <div class="chart-box" data-chart="analyst" data-title="Analyst price targets vs current price"><div class="ct">Analyst Targets vs Price ($) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Source: stockanalysis.com / S&amp;P Global (as of Nov 6, 2026).</div></div>
+    </div>
+
+    <h3>Analyst growth estimates</h3>
+    <p>The consensus price target is <b>$27.41</b> (range $22–$34, 16 analysts). The ratings are 4 Strong Buy, 1 Buy and 11 Hold. The Hold count rose from 9 to 11 after Q3. Goldman cut its target from $30 to $26 and Citi from $35 to $34. Stifel sits at $22, below every other target.</p>
+    <ul>
+      <li><b>Revenue:</b> 2026 at $1.50B (+42%) and 2027 at $1.84B (+22.7%). The three-year revenue CAGR forecast is 29.4%.</li>
+      <li><b>Non-GAAP EPS:</b> $0.30 for 2026, rising to $0.37 for 2027.</li>
+    </ul>
+    <p>We think the 2027 revenue number is the most mispriced figure in the model. It assumes growth falls by nearly half in one year, even though <a href="#g-ndr">NDR</a> is 131% and the 2025 pricing comparison ends in Q1 2027.</p>
+  </div>
+</section>
+
+<!-- SECTION 3 -->
+<section class="card" id="s3">
+  <div class="card-h"><div class="badge">3</div><h2>Qualitative Analysis — Moat, Management &amp; Culture</h2><span class="chev">▾</span></div>
+  <div class="card-b">
+    <h3>The moat, from first principles</h3>
+    <p>Figma's moat has never been about being the best drawing tool. Figma owns <b>the shared source of truth for what a product should look like</b>. A company's design system lives in Figma: its components, colors, spacing rules and past decisions. That file is shared live by designers, engineers, product managers and now AI agents. Leaving Figma means moving that shared memory and retraining every team that touches it, not just switching an app.</p>
+    <p>AI is pushing on this moat from two directions:</p>
+    <ul>
+      <li><b>The threat:</b> If an AI can go straight from a text prompt to working code (Claude Design, Google Stitch, v0, Lovable), the mock-up step could disappear. Seats per company could shrink.</li>
+      <li><b>The opportunity:</b> Making code is getting cheap, so the scarce work is choosing <i>what</i> to build and judging whether it is good. AI agents produce many versions, and someone has to compare them side by side, apply the brand rules and approve one. That review step happens on a shared canvas, and the canvas is Figma.</li>
+    </ul>
+    <p>The data so far favors the opportunity:</p>
+    <ul>
+      <li><a href="#g-mcp">MCP</a> usage (AI agents reading from and writing to Figma files) grew 3× quarter-over-quarter, and write-back grew 4×.</li>
+      <li>Customers who use MCP add full seats <i>faster</i> than those who don't.</li>
+      <li>About two-thirds of $10K+ customers added full seats at renewal.</li>
+    </ul>
+    <p>In short, the AI tools that were supposed to replace Figma are feeding work back into it.</p>
+    <div class="callout note"><b class="t">Systems view: who wins when code gets cheap?</b>When one input to a product gets cheap (code), value moves to the inputs that are still scarce: judgment, taste and shared context. Figma's design systems hold that context, and Figma charges both for seats and for <a href="#g-drawdown">AI credit usage</a>. If Figma ends up as the layer AI agents check against, its revenue grows with AI output, not human headcount. That is the toll-booth case.</div>
+
+    <h3>Founder-led? Management &amp; board</h3>
+    <ul>
+      <li><b>Dylan Field (co-founder, CEO)</b> has run Figma since 2012.
+        <ul>
+          <li>He took it through the $20B Adobe deal, which regulators blocked. Adobe paid Figma a $1B breakup fee in Dec 2023.</li>
+          <li>Through a <a href="#g-dual">dual-class</a> structure (Class B shares get 15 votes), he holds 48.5% of the vote himself and 72.3% with the Wallace proxy.</li>
+          <li>Upside: he can make long-term bets, such as giving away AI credits now to win usage later. Downside: outside shareholders cannot overrule him.</li>
+        </ul></li>
+      <li><b>Praveer Melwani (CFO)</b> has set guidance he can beat in every reported quarter (see Section 5). His stated aim is to maximize gross profit dollars, not gross margin.</li>
+      <li><b>Board:</b> long-time VC investors (Index's Danny Rimer, Sequoia's Andrew Reed, Greylock, Kleiner) plus independent directors. Anthropic's Mike Krieger resigned in April 2026 because of a product conflict. Losing a board member to a direct competitor is a warning sign.</li>
+    </ul>
+
+    <h3>Capital allocation</h3>
+    <p>Figma keeps a large cash buffer ($1.72B in cash and securities, no borrowings) and has made small acquisitions: Weavy (~$200M, Oct 2025) and team acqui-hires. There is no buyback. Instead, Figma spent <b>$211M in 2026 so far withholding taxes on vesting employee shares</b>. That works like a buyback because it keeps those shares from reaching the market, but it is paid with company cash. Watch this closely: it means free cash flow overstates the cash left over for shareholders.</p>
+
+    <h3>Culture, organization &amp; structure</h3>
+    <ul>
+      <li><b>Customer obsession:</b> Figma grew bottom-up. Free users became Pro teams, which became enterprise contracts. Paid customers number ~690K, and new Pro-team conversions grew 150% in Q1'26.</li>
+      <li><b>Innovation pace:</b> since mid-2025 Figma has shipped Make, Sites, Buzz, Draw, the remote MCP server, Weave, Code Layers, the Figma agent, Specs, Motion and Shaders. It also trains its own design model, which now handles more than twice the share of agent work it did in Q2.</li>
+      <li><b>Failure tolerance:</b> high, sometimes to a fault. Figma launched AI credit limits in March 2026, then repriced credits in August when usage was low.</li>
+      <li><b>Talent density:</b> revenue per employee is about $742K (1,886 staff at end of 2025). That is very high for a company growing 40%.</li>
+      <li><b>Decentralization and idea meritocracy:</b> Figma runs as a product-led company with an open-roadmap culture shaped by its community (Config draws 10K+ attendees).</li>
+      <li><b>Ethics and governance:</b> no red flags beyond the voting-control concentration and steady executive selling.</li>
+    </ul>
+  </div>
+</section>
+<!-- SECTION 4 -->
+<section class="card" id="s4">
+  <div class="card-h"><div class="badge">4</div><h2>Quantitative Analysis — Financial Deep Dive</h2><span class="chev">▾</span></div>
+  <div class="card-b">
+    <div class="chips">
+      <div class="chip"><div class="l">Revenue TTM</div><div class="v">$1.40B</div></div>
+      <div class="chip"><div class="l">FY26 Guide</div><div class="v">$1.498B</div></div>
+      <div class="chip"><div class="l"><a href="#g-fcf">FCF</a> TTM</div><div class="v">$224M</div></div>
+      <div class="chip"><div class="l">OCF TTM</div><div class="v">$246M</div></div>
+      <div class="chip"><div class="l"><a href="#g-current">Current Ratio</a></div><div class="v">2.45×</div></div>
+      <div class="chip"><div class="l">Deferred Revenue</div><div class="v">$627M</div></div>
+      <div class="chip"><div class="l">GAAP Net Margin TTM</div><div class="v neg">−40%</div></div>
+      <div class="chip"><div class="l">SBC-adj. FCF TTM</div><div class="v neg">≈ −$400M</div></div>
+    </div>
+
+    <h3>How Figma makes money</h3>
+    <p>Almost all revenue is <b>subscriptions</b>, sold in three layers:</p>
+    <ol style="margin:8px 0 8px 22px">
+      <li><b>Seats.</b> Each company pays per user each year. A Full seat covers Design, Make and Sites; cheaper Dev and Collab seats suit engineers and reviewers. Plans run Professional → Organization → Enterprise.</li>
+      <li><b>AI credits.</b> Every seat includes a monthly allowance, with hard limits since March 18, 2026. Customers who use more buy add-on packs or, if they are large, sign <a href="#g-drawdown">drawdown</a> deals that let them spend a committed pool over the contract term.</li>
+      <li><b>Products for new types of user</b>, such as Weave for AI image and video, Buzz for marketing, and Sites for publishing.</li>
+    </ol>
+    <p>Figma does not split out AI revenue. It does disclose that more than 80% of $10K+ customers use AI credits each week. Revenue split by location in Q3'26 was 47% US (+44% YoY) and 53% international (+42% YoY).</p>
+    <div class="chart-grid">
+      <div class="chart-box" data-chart="rev" data-title="Quarterly revenue ($M) and YoY growth (%)"><div class="ct">Revenue &amp; YoY Growth <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Source: company 8-Ks; stockanalysis.com.</div></div>
+      <div class="chart-box" data-chart="geo" data-title="Q3'26 revenue by geography ($M)"><div class="ct">Q3'26 Revenue Mix by Region <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">US $182.8M (+44%) · International $208.6M (+42%).</div></div>
+    </div>
+
+    <h3>Free cash flow: positive, but falling as a share of revenue</h3>
+    <p>FCF over the last four quarters was $38.5M, $88.6M, $53.2M and $41.5M (Q4'25 → Q3'26, company-reported). That totals about $222M TTM ($224M per S&amp;P data), a 16% margin. Two caveats:</p>
+    <ul>
+      <li>Q1 is seasonally strong because annual bills are collected then. Q1'26 also absorbed a $56M bonus payout.</li>
+      <li>FCF margin has dropped from 27% in 9M'25 to 17% in 9M'26, because the company is covering AI computing costs and investing in people.</li>
+    </ul>
+    <p>TTM FCF per share is about <b>$0.42</b>. The FCF yield at today's price is only 2.3%. That yield matters more than any other number in the bear case.</p>
+    <div class="chart-grid">
+      <div class="chart-box" data-chart="cf" data-title="Operating cash flow and free cash flow ($M)"><div class="ct">Operating CF vs Free CF ($M) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Source: company cash-flow statements.</div></div>
+      <div class="chart-box" data-chart="sbc" data-title="Stock-based compensation vs free cash flow ($M)"><div class="ct">SBC vs FCF ($M) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Q3'25 SBC shown excluding the $975.7M one-time IPO charge; Q4'25 SBC not shown (not disclosed separately in sources checked).</div></div>
+    </div>
+
+    <h3>Earnings beat history</h3>
+    <p>Figma has beaten the top of its own revenue guidance in all five quarters it has guided for. The beat grew from $9M to $20M before easing to $16M in Q3'26. Non-GAAP EPS has beaten consensus in five of six reported quarters (Q3'26: $0.10 vs $0.05). The only miss was the first report as a public company (Q2'25: $0.00 vs $0.09). That miss came from IPO-related share-count and stock-pay effects, not from the business.</p>
+
+    <h3>Dilution check</h3>
+    <ul>
+      <li>Reported shares outstanding are "up 100% YoY." That number is misleading, because preferred shares converted to common at the IPO.</li>
+      <li>The real dilution rate is the change in weighted shares: 527.9M for 9M'26 vs 532.4M in Q3'26, and +0.94% QoQ. That runs about <b>3.5–4% a year</b>.</li>
+      <li>The rate would be higher if Figma were not using cash to withhold employee taxes ($211M in 9M'26).</li>
+      <li>Stock pay was $158.6M in Q3, 41% of revenue. At that rate it costs about <b>$630M a year</b>, nearly 3× free cash flow.</li>
+      <li>Until stock pay falls toward 20% of revenue, profits under standard accounting (GAAP) and per-share value will lag the headline growth.</li>
+    </ul>
+
+    <h3>Liquidity &amp; balance sheet</h3>
+    <ul>
+      <li>Cash, equivalents and marketable securities total <b>$1.72B</b>. There is <b>no borrowed debt</b>; the only debt-like item is $104M of lease obligations.</li>
+      <li>The current ratio is 2.45×. The largest current liability is deferred revenue ($627M), which is cash customers have already paid for future service.</li>
+      <li>Accounts receivable fell from $248M to $213M this year while revenue grew 43%, a sign of strong collections.</li>
+      <li>The Altman Z-score is 8.85. Balance-sheet risk is close to zero.</li>
+    </ul>
+
+    <h3>Revenue CAGR vs industry</h3>
+    <p>Figma has only three years of audited history:</p>
+    <ul>
+      <li><b>FY23 → FY25:</b> revenue rose from $504.9M to $1,055.8M, a 44.6% two-year CAGR.</li>
+      <li><b>Through FY26 (guided $1.498B):</b> a 43.7% three-year CAGR.</li>
+    </ul>
+    <p>Five- and ten-year CAGRs are not available because Figma was private, and older figures in the S-1 were not checked for this report. Peers grow much more slowly. Revenue grew 12.9% YoY at Adobe, 23.7% at Atlassian, 19.2% at monday.com and 12.9% at Wix in their latest quarters. Figma is growing about 2–3× faster than its peer group.</p>
+    <div class="chart-grid">
+      <div class="chart-box" data-chart="annual" data-title="Annual revenue ($M) — actual and consensus"><div class="ct">Annual Revenue ($M) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">FY26 = guidance midpoint; FY27 = consensus (S&amp;P Global).</div></div>
+      <div class="chart-box" data-chart="costs" data-title="Q3'26 YoY growth: revenue vs non-GAAP cost lines (%)"><div class="ct">Revenue vs Cost Growth, Q3 YoY (%) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Non-GAAP figures from the Q3'26 reconciliation tables.</div></div>
+    </div>
+
+    <h3>Margins, operating leverage &amp; cost scaling</h3>
+    <p>In Q3'26, non-GAAP operating expenses grew 35% while revenue grew 43%:</p>
+    <ul>
+      <li>R&amp;D +47%</li>
+      <li>Sales &amp; marketing +39%</li>
+      <li>G&amp;A +2%</li>
+    </ul>
+    <p>That is real <a href="#g-oplev">operating leverage</a>. But non-GAAP cost of revenue rose <b>88%</b>, because AI inference costs flow through cost of revenue. So non-GAAP operating margin stayed at 12%, the same as a year earlier. Margin will expand only if one of three things happens:</p>
+    <ol style="margin:8px 0 8px 22px">
+      <li>Figma's own model takes over more agent work. Its share of agent work already doubled from July to October, and cost per message is falling.</li>
+      <li>Credit pricing catches up with usage.</li>
+      <li>Stock pay and G&amp;A keep shrinking as a share of revenue.</li>
+    </ol>
+    <p>The FY26 non-GAAP operating income guide has risen from $105M to $160.5M at the midpoint over the year, and every raise came from revenue outperformance and lower internal AI spend.</p>
+    <div class="chart-grid">
+      <div class="chart-box" data-chart="margin" data-title="Non-GAAP gross, non-GAAP operating and FCF margin (%)"><div class="ct">Margin Trends (%) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Source: 8-K reconciliations; FCF margin per company.</div></div>
+      <div class="chart-box" data-chart="netinc" data-title="GAAP vs non-GAAP net income ($M)"><div class="ct">GAAP vs Non-GAAP Net Income ($M) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Q3'25 GAAP loss (−$1,097M) clipped by the IPO stock charge; shown as −250 for scale.</div></div>
+    </div>
+
+    <h3>The flywheel</h3>
+    <p>The flywheel has four steps:</p>
+    <ol style="margin:8px 0 8px 22px">
+      <li>Free users and students learn Figma.</li>
+      <li>Teams convert to Pro, and companies standardize on Organization or Enterprise plans.</li>
+      <li>Design systems build up inside Figma, so more roles (developers through Dev Mode and MCP, product managers through FigJam, marketers through Buzz and Weave) join the same files.</li>
+      <li>More context makes Figma's AI and outside agents more useful, which drives credit use and more seats.</li>
+    </ol>
+    <p>Each step is visible in the KPIs. Paid customers grew 54%, $10K+ customers 28% and $100K+ customers 36%. NDR has stayed at or above 131%.</p>
+  </div>
+</section>
+
+<!-- SECTION 5 -->
+<section class="card" id="s5">
+  <div class="card-h"><div class="badge">5</div><h2>Earnings Tracker — Management Credibility</h2><span class="chev">▾</span></div>
+  <div class="card-b">
+    <p>Figma has reported six quarters as a public company. We score each promise against what was delivered, plus two full-year promises and one product-monetization promise. <a href="#g-cred">Scoring method</a>: 10 = beat clearly, 7–9 = met or beat with a caveat, 4–6 = mixed, below 4 = missed.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Quarter / Date</th><th>Promise / Guidance</th><th>Actual Result</th><th>Stock 1-Day</th><th>Score</th></tr></thead>
+      <tbody>
+        <tr><td>Q2'25 · Sep 3, 2025</td><td>First print; no prior guide. Street non-GAAP EPS $0.09</td><td>Rev $249.6M (+41%), in line; EPS $0.00 (IPO share effects); NDR 129%</td><td class="num negv">−19.9%</td><td><span class="score-pill mid">5</span></td></tr>
+        <tr><td>Q3'25 · Nov 5, 2025</td><td>Rev $263–265M; FY25 non-GAAP OI $88–98M</td><td>Rev $274.2M (+$9.2M over high); EPS $0.10 vs $0.045; FY OI raised to $112–117M</td><td class="num pos">+4.5%</td><td><span class="score-pill">9</span></td></tr>
+        <tr><td>Q4'25 · Feb 18, 2026</td><td>Rev $292–294M; FY25 OI $112–117M</td><td>Rev $303.8M (+$9.8M); FY25 OI $129.5M (beat by $12.5M); NDR 136%</td><td class="num pos">+6.9%</td><td><span class="score-pill">9</span></td></tr>
+        <tr><td>Q1'26 · May 14, 2026</td><td>Rev $315–317M</td><td>Rev $333.4M (+$16.4M); growth sped up to 46%; NDR 139%; FY guide +$55M</td><td class="num pos">+13.2%</td><td><span class="score-pill">10</span></td></tr>
+        <tr><td>Q2'26 · Aug 5, 2026</td><td>Rev $348–350M</td><td>Rev $370.1M (+$20.1M); 48% growth; but non-GAAP GM fell to 85% and Config spend cut op margin to 10%</td><td class="num negv">−14.8%</td><td><span class="score-pill">9</span></td></tr>
+        <tr><td>Q3'26 · Nov 4, 2026</td><td>Rev $373–375M; FY OI $125–135M</td><td>Rev $391.4M (+$16.4M); FY OI raised to $158–163M; but NDR fell to 131% and GM to 82%; Q4 guide implies +33%</td><td class="num negv">−16.7%</td><td><span class="score-pill">9</span></td></tr>
+        <tr><td>FY2025 (full year)</td><td>Sep '25 guide: $1.021–1.025B</td><td>$1.056B (+41%); $31M above the original high end</td><td class="num">—</td><td><span class="score-pill">10</span></td></tr>
+        <tr><td>FY2026 (in progress)</td><td>Feb '26 guide: $1.366–1.374B (+30%); OI $100–110M</td><td>Now $1.497–1.499B (+42%); OI $158–163M. Raised three times (+$128M revenue)</td><td class="num">—</td><td><span class="score-pill">9</span></td></tr>
+        <tr><td>AI monetization (Mar 2026)</td><td>Credit limits on all seats from Mar 18 would start AI monetization</td><td>&gt;75% of over-limit org users retained, but credits had to be repriced in Aug and agent compute absorbed; GM fell</td><td class="num">—</td><td><span class="score-pill mid">6</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout note"><b class="t">Read-through</b>Credibility on revenue is excellent: Figma has beaten its own guidance high every quarter, by an average of $14.4M. The weak spot is AI economics. Management has twice changed how it prices and pays for AI usage within six months. The market has punished the stock after the last two prints despite beats, because the debate has moved from "will they hit numbers" to "what will a dollar of AI revenue cost them."</div>
+    <div class="chart-grid">
+      <div class="chart-box" data-chart="beat" data-title="Revenue: guidance high vs actual ($M)"><div class="ct">Revenue: Guide High vs Actual ($M) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Source: company 8-K guidance and results.</div></div>
+      <div class="chart-box" data-chart="eps" data-title="Non-GAAP EPS: actual vs consensus ($) and 1-day reaction (%)"><div class="ct">EPS vs Consensus &amp; Reaction <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Consensus from finviz / Earnings Whispers / 247wallst. Reaction = close-to-close (Tradier).</div></div>
+    </div>
+  </div>
+</section>
+<!-- SECTION 6 -->
+<section class="card" id="s6">
+  <div class="card-h"><div class="badge">6</div><h2>Bull / Base / Bear Scenarios</h2><span class="chev">▾</span></div>
+  <div class="card-b">
+    <p><b>Method.</b> Each target is (revenue × EV/Sales multiple + projected net cash) ÷ diluted shares. Diluted shares rise from 536M to 555M, 585M or 620M depending on the horizon (about 3.5% a year). Revenue starts from the FY26 guide of $1.498B. The multiples are chosen against today's peers: Atlassian 5.2×, Adobe 3.3×, monday 1.4×. They also reflect each scenario's growth rate. See <a href="#g-pw">probability-weighted target</a>.</p>
+
+    <div class="horizon">1-Year Horizon (Dec 2027, on FY27 revenue) <span>Probability-weighted: <span class="w">$20.72 (+16%)</span></span></div>
+    <div class="scen-grid">
+      <div class="scen bull"><div class="hd"><span class="nm">Bull</span><span class="prob">25%</span></div><div class="pt">$29.37</div><div class="ud">+65% · FY27 rev $2.05B (+37%) · 7.0×</div><ul><li>Q4'26 beats by $15M+; FY27 guide ≥ 28%</li><li>Agent + drawdown credits re-accelerate NDR to 135%+</li><li>Non-GAAP GM steadies at 82–84% as first-party model scales</li></ul></div>
+      <div class="scen base"><div class="hd"><span class="nm">Base</span><span class="prob">50%</span></div><div class="pt">$20.45</div><div class="ud">+15% · FY27 rev $1.90B (+27%) · 5.0×</div><ul><li>Growth slows to high-20s; beats continue but are smaller</li><li>NDR holds 125–130%</li><li>Multiple stays near today's level; cash builds to ~$1.85B</li></ul></div>
+      <div class="scen bear"><div class="hd"><span class="nm">Bear</span><span class="prob">25%</span></div><div class="pt">$12.61</div><div class="ud">−29% · FY27 rev $1.75B (+17%) · 3.0×</div><ul><li>Seat growth stalls as AI builders take prototyping share</li><li>NDR falls below 120%; GM drifts toward 78%</li><li>Rerated to an Adobe/CRM-style multiple</li></ul></div>
+    </div>
+
+    <div class="horizon">3-Year Horizon (Dec 2029, on FY29 revenue) <span>Probability-weighted: <span class="w">$25.75 (+44%)</span></span></div>
+    <div class="scen-grid">
+      <div class="scen bull"><div class="hd"><span class="nm">Bull</span><span class="prob">25%</span></div><div class="pt">$40.17</div><div class="ud">+125% · FY29 rev $3.45B (32% CAGR) · 6.0×</div><ul><li>Figma becomes the shared canvas that AI agents work on; MCP/agent credits reach 20%+ of revenue</li><li>Non-GAAP op margin 20%+; SBC falls below 25% of revenue</li></ul></div>
+      <div class="scen base"><div class="hd"><span class="nm">Base</span><span class="prob">50%</span></div><div class="pt">$25.40</div><div class="ud">+42% · FY29 rev $2.72B (22% CAGR) · 4.5×</div><ul><li>Healthy but maturing seat business plus steady credit monetization</li><li>Op margin mid-teens; FCF margin ~20%</li></ul></div>
+      <div class="scen bear"><div class="hd"><span class="nm">Bear</span><span class="prob">25%</span></div><div class="pt">$12.05</div><div class="ud">−32% · FY29 rev $2.00B (10% CAGR) · 2.5×</div><ul><li>Design gets folded into AI coding tools; Figma becomes a niche visual editor</li><li>Price competition from bundled frontier-lab tools</li></ul></div>
+    </div>
+
+    <div class="horizon">5-Year Horizon (Dec 2031, on FY31 revenue) <span>Probability-weighted: <span class="w">$29.87 (+67%)</span></span></div>
+    <div class="scen-grid">
+      <div class="scen bull"><div class="hd"><span class="nm">Bull</span><span class="prob">20%</span></div><div class="pt">$57.94</div><div class="ud">+225% · FY31 rev $5.15B (28% CAGR) · 6.0×</div><ul><li>Figma becomes the system of record for product intent, a "GitHub for design"</li><li>~$5B net cash; buybacks begin</li></ul></div>
+      <div class="scen base"><div class="hd"><span class="nm">Base</span><span class="prob">50%</span></div><div class="pt">$31.05</div><div class="ud">+74% · FY31 rev $3.43B (18% CAGR) · 4.5×</div><ul><li>Durable high-teens grower with 25% FCF margin</li><li>A dominant franchise, without category expansion</li></ul></div>
+      <div class="scen bear"><div class="hd"><span class="nm">Bear</span><span class="prob">30%</span></div><div class="pt">$9.19</div><div class="ud">−49% · FY31 rev $2.01B (6% CAGR) · 2.0×</div><ul><li>Seat count shrinks as AI replaces mock-up work</li><li>SBC keeps diluting; ex-growth multiple</li></ul></div>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-box" data-chart="scen" data-title="Scenario price targets by horizon ($)"><div class="ct">Scenario Targets by Horizon ($) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Dashed line = current price $17.85.</div></div>
+      <div class="chart-box" data-chart="pw" data-title="Probability-weighted value vs consensus target ($)"><div class="ct">Probability-Weighted Value ($) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">The 1-year weighted value ($20.72) sits well below the Street target ($27.41).</div></div>
+    </div>
+    <div class="callout"><b class="t">Why only 6/10?</b>The base case gives roughly 15% a year over five years, which is attractive but not exceptional. The case is lopsided because the bull outcome pays off 2.5× while the bear loses about half. Our bear probability is high (25–30%) because the AI-disruption risk is real and cannot yet be ruled out. Position sizing should reflect a stock that can fall 30% on a single frontier-lab launch.</div>
+  </div>
+</section>
+
+<!-- SECTION 7 -->
+<section class="card" id="s7">
+  <div class="card-h"><div class="badge">7</div><h2>Risks &amp; Anti-Thesis — Steelmanning the Short</h2><span class="chev">▾</span></div>
+  <div class="card-b">
+    <p>If we were short FIG, these are the five arguments we would make. We take each seriously.</p>
+
+    <div class="risk"><h4>1 · AI agents skip the canvas entirely</h4><div class="tags"><span class="tag">Probability: 35%</span><span class="tag">Impact: Severe</span><span class="tag y">Priced in: Largely</span></div>
+    <p>Claude Design (Apr 17), Google Stitch (Mar 18), v0, Lovable and coding agents are turning "describe it, then ship it" into a single step. If product managers and engineers can go from prompt to working code, companies need fewer designer seats. Seat-based software is exactly what the market is selling across the sector. The board conflict that led an Anthropic executive to resign shows the frontier labs see design as a market worth entering. <b>Counter-evidence:</b> MCP write-back usage is up 4× QoQ, and two-thirds of $10K+ customers added full seats at renewal. Watch the next two renewal cycles closely.</p></div>
+
+    <div class="risk"><h4>2 · AI usage is eating gross margin</h4><div class="tags"><span class="tag">Probability: 50%</span><span class="tag">Impact: Medium</span><span class="tag y">Priced in: Partially</span></div>
+    <p>Non-GAAP gross margin fell from 92% (Q4'24) to 82% (Q3'26). Non-GAAP cost of revenue grew 88% YoY in Q3. Management repriced credits in August to give customers <i>more</i> for the same price. If every AI action costs Figma real money, the business slowly turns from 90%-margin software into a 75%-margin reseller of AI computing. The CFO's goal is "maximizing gross profit dollars," which implicitly accepts that the percentage will keep falling.</p></div>
+
+    <div class="risk"><h4>3 · Stock pay means owners earn nothing yet</h4><div class="tags"><span class="tag">Probability: 80%</span><span class="tag">Impact: Medium-High</span><span class="tag y">Priced in: Partially</span></div>
+    <p>SBC runs at about $630M a year, 41% of revenue. TTM free cash flow of $224M minus SBC leaves about −$400M. Add $211M of 2026 cash spent withholding employee taxes, and "positive FCF" is mostly a non-GAAP label. At 59.5× forward non-GAAP P/E and a 2.3% FCF yield, the stock is not cheap by any measure of owner earnings. Dilution of about 3.5–4% a year is the hidden cost.</p></div>
+
+    <div class="risk"><h4>4 · A 2027 growth slowdown has already started</h4><div class="tags"><span class="tag">Probability: 40%</span><span class="tag">Impact: High</span><span class="tag y">Priced in: Partially</span></div>
+    <p>The Q4 guide implies 33% growth after 43–48%. NDR has stepped down from 139% to 136% to 131% over three quarters. Consensus FY27 growth is 22.7%. Management attributes the slowdown to the roll-off of 2025 pricing changes and to Q4 being a big renewal quarter. A short seller would say the extra boost from Figma Make and the credit launch has peaked, and a seat business in a world of shrinking product teams settles into the teens.</p></div>
+
+    <div class="risk"><h4>5 · Governance, insider supply and a sector-wide derating</h4><div class="tags"><span class="tag">Probability: 60%</span><span class="tag">Impact: Medium</span><span class="tag g">Priced in: Mostly</span></div>
+    <p>Dylan Field controls 72% of the vote. Executives sell every month: the CFO sold at $17.67 in November and the former CTO sells often. VCs are distributing shares (Greylock −45% in Q3), which puts steady supply on the market. Meanwhile the whole software group has been derated: Adobe trades at 8× forward earnings and Salesforce at 12×. Even if Figma executes perfectly, its multiple may not escape where the sector trades.</p></div>
+  </div>
+</section>
+
+<!-- SECTION 8 -->
+<section class="card" id="s8">
+  <div class="card-h"><div class="badge">8</div><h2>Catalyst Timeline</h2><span class="chev">▾</span></div>
+  <div class="card-b">
+    <div class="timeline">
+      <div class="tl"><div class="d">Dec 2026 (ongoing)</div><div class="e">Q4 renewal season and the first drawdown-heavy enterprise renewals</div><div class="x">Q4 is Figma's largest renewal quarter. Watch seat expansion against credit-drawdown mix; management says drawdowns are "folding into pipeline."</div></div>
+      <div class="tl"><div class="d">Dec 8–9, 2026</div><div class="e">FOMC meeting (macro)</div><div class="x">Interest rates drive the multiples of long-duration software stocks. FIG trades with high-beta software.</div></div>
+      <div class="tl"><div class="d">Q1 2027</div><div class="e">2025 pricing comparison fully rolls off</div><div class="x">The CFO says the 2025 pricing changes "completely flow out of our model by Q1 of '27." This removes a reported growth headwind.</div></div>
+      <div class="tl"><div class="d">~Mid/late Feb 2027 (est.)</div><div class="e">Q4 &amp; FY26 results plus first FY27 guidance: the key catalyst</div><div class="x">A FY27 guide at or above 25%, with consensus at ~23%, would challenge the decel story. Also watch gross margin and any long-term targets. Last year's Q4 report was Feb 18.</div></div>
+      <div class="tl"><div class="d">Mar 2027</div><div class="e">10-K filing, plus one year of AI credit limits (since Mar 18, 2026)</div><div class="x">The 10-K will give 2026 headcount, the SBC total and any change to the stated TAM.</div></div>
+      <div class="tl"><div class="d">May 2027 (est.)</div><div class="e">Q1'27 results</div><div class="x">The first quarter with no 2025 pricing comparison, which shows underlying growth.</div></div>
+      <div class="tl"><div class="d">Jun 2027 (est.)</div><div class="e">Config 2027 and investor session</div><div class="x">Config 2026 ran Jun 24–26. Expect the next Code Layers and agent releases, and possibly a first-party model update.</div></div>
+      <div class="tl"><div class="d">Rolling</div><div class="e">Frontier-lab design launches (Anthropic, Google, OpenAI)</div><div class="x">These are the stock's biggest one-day risk; launches have moved FIG −7% to −14%. Partnerships, such as MCP integrations, can also lift it.</div></div>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-box" data-chart="guide" data-title="FY26 guidance path: revenue ($B) and non-GAAP operating income ($M)"><div class="ct">FY26 Guidance Path <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Midpoints of guidance issued Feb, May, Aug and Nov 2026.</div></div>
+      <div class="chart-box" data-chart="events" data-title="FIG reaction to key 2026 events (1-day %)"><div class="ct">Event Reactions, 2026 (1-day %) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Close-to-close (Tradier). "Apr 8–10" is the 3-day software selloff; Apr 15 = day the Krieger board exit was filed.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 9 -->
+<section class="card" id="s9">
+  <div class="card-h"><div class="badge">9</div><h2>Comparable Company Analysis</h2><span class="chev">▾</span></div>
+  <div class="card-b">
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Company</th><th>Mkt Cap</th><th>Rev TTM</th><th>Rev Growth YoY*</th><th>P/E (TTM)</th><th>P/S</th><th>FCF Margin</th><th>Net Margin</th><th>EV/EBITDA</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>Figma (FIG)</td><td class="num">$9.56B</td><td class="num">$1.40B</td><td class="num pos">+42.8%</td><td class="num">n/m (fwd 59.5× adj.)</td><td class="num">6.82×</td><td class="num">16.0%</td><td class="num negv">−40.2%</td><td class="num">n/m</td></tr>
+        <tr><td>Adobe (ADBE)</td><td class="num">$84.78B</td><td class="num">$25.97B</td><td class="num">+12.9%</td><td class="num">12.2×</td><td class="num">3.27×</td><td class="num">40.8%</td><td class="num pos">28.1%</td><td class="num">8.7×</td></tr>
+        <tr><td>Atlassian (TEAM)</td><td class="num">$35.80B</td><td class="num">$6.91B</td><td class="num">+23.7%</td><td class="num">414.6×</td><td class="num">5.15×</td><td class="num">24.1%</td><td class="num">1.3%</td><td class="num">52.4×</td></tr>
+        <tr><td>monday.com (MNDY)</td><td class="num">$2.97B</td><td class="num">$1.43B</td><td class="num">+19.2%</td><td class="num">23.2×</td><td class="num">2.08×</td><td class="num">15.6%</td><td class="num pos">10.1%</td><td class="num">21.5×</td></tr>
+        <tr><td>Wix (WIX)</td><td class="num">$2.69B</td><td class="num">$2.20B</td><td class="num">+12.9%</td><td class="num">n/m</td><td class="num">1.23×</td><td class="num">16.3%</td><td class="num negv">−8.5%</td><td class="num">n/m</td></tr>
+        <tr><td>Salesforce (CRM)</td><td class="num">$150.46B</td><td class="num">$45.31B</td><td class="num">+13.4%</td><td class="num">16.4×</td><td class="num">3.18×</td><td class="num">31.9%</td><td class="num pos">21.2%</td><td class="num">13.0×</td></tr>
+      </tbody>
+    </table></div>
+    <p style="font-size:12.5px;color:var(--muted)">*Latest reported quarter YoY. All data: stockanalysis.com (S&amp;P Global), Dec 3, 2026. Canva, Figma's closest design rival, is private.</p>
+    <h3>Relative valuation</h3>
+    <p>Figma carries a sales multiple about 2× the peer median (3.2×). On the growth-adjusted P/S (<a href="#g-gaps">P/S ÷ growth</a>) Figma is the cheapest in the group:</p>
+    <ul>
+      <li>Figma 0.16</li>
+      <li>Atlassian 0.22</li>
+      <li>Adobe 0.25</li>
+      <li>Salesforce 0.24</li>
+      <li>monday 0.11</li>
+      <li>Wix 0.10</li>
+    </ul>
+    <p>monday and Wix screen even cheaper, but both have been derated for slowing growth. Where Figma looks worst is profitability. It is the only name with deeply negative GAAP margins, and its FCF margin (16%) is half of Adobe's or Salesforce's. The trade is a bet that Figma's growth lasts long enough for its margins to mature. If growth fades to the teens, its fair multiple falls toward monday's 2× and the stock is worth about $8–10.</p>
+    <div class="chart-grid">
+      <div class="chart-box" data-chart="scatter" data-title="P/S vs revenue growth (bubble = market cap)"><div class="ct">P/S vs Revenue Growth <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">FIG highlighted in gold.</div></div>
+      <div class="chart-box" data-chart="fcfm" data-title="FCF margin vs net margin by company (%)"><div class="ct">FCF vs Net Margin (%) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Source: stockanalysis.com TTM.</div></div>
+    </div>
+  </div>
+</section>
+<!-- SECTION 10 -->
+<section class="card" id="s10">
+  <div class="card-h"><div class="badge">10</div><h2>First-Principles KPIs</h2><span class="chev">▾</span></div>
+  <div class="card-b">
+    <p>Five leading indicators that will tell us whether Figma is an AI toll booth or an AI casualty, ahead of the stock price:</p>
+    <ol style="margin:8px 0 8px 22px">
+      <li><b><a href="#g-ndr">Net Dollar Retention</a> (now 131%).</b> This is the best single measure of whether existing customers are buying more. It ran 129 → 131 → 136 → 139 → 136 → 131. <i>Thesis holds above 125%. It breaks below 120%.</i></li>
+      <li><b>$10K+ and $100K+ customer counts.</b> Large customers now make up ~70% of ARR. $10K+ customers rose from 11,906 to 16,566 in five quarters, and $100K+ from 1,119 to 1,717. <i>Watch for net adds of 600 or more per quarter.</i></li>
+      <li><b>Non-GAAP gross margin vs gross-profit-dollar growth.</b> Management is optimizing gross profit dollars (+36% YoY in Q3). <i>The thesis needs GP growth of 30% or more while margin holds at 80% or above.</i></li>
+      <li><b>AI adoption depth.</b> Weekly agent use among $10K+ customers was over 50% on Jul 31 and 65% on Oct 31. Weekly credit consumption rose 2.5× after the agent's general release. MCP has about 1M weekly users. <i>This measures whether AI pulls work into Figma.</i></li>
+      <li><b>SBC as % of revenue (now ~41%).</b> Per-share value depends on this falling. <i>We want it below 30% by FY27 and below 20% by FY29.</i></li>
+    </ol>
+    <div class="chart-grid">
+      <div class="chart-box" data-chart="ndr" data-title="Net Dollar Retention Rate (%)"><div class="ct">Net Dollar Retention (%) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Measured on Paid Customers with &gt;$10K ARR.</div></div>
+      <div class="chart-box" data-chart="cust" data-title="Paid customers with >$10K and >$100K ARR"><div class="ct">Large Customers (&gt;$10K / &gt;$100K ARR) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Source: quarterly 8-Ks.</div></div>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-box" data-chart="gmgp" data-title="Non-GAAP gross margin (%) vs non-GAAP gross profit ($M)"><div class="ct">Gross Margin % vs Gross Profit $ <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Non-GAAP gross profit derived from reported margin × revenue where not stated.</div></div>
+      <div class="chart-box" data-chart="ai" data-title="AI adoption among $10K+ ARR customers (% weekly)"><div class="ct">AI Adoption, $10K+ Customers (%) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Weekly agent users (Jul 31: "over 50%"; Oct 31: 65%) and weekly credit consumers (&gt;80%).</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 11 -->
+<section class="card" id="s11">
+  <div class="card-h"><div class="badge">11</div><h2>Glossary &amp; Methodology</h2><span class="chev">▾</span></div>
+  <div class="card-b">
+    <div class="gl" id="g-ps"><a class="back" href="#s2">↩ back</a><h4>P/S (Price-to-Sales)</h4><div class="f">P/S = Market Cap ÷ Trailing-12-Month Revenue</div><p>How many dollars investors pay for each dollar of yearly sales. It is useful for growth companies that are not yet profitable under GAAP. Figma: $9.56B ÷ $1.40B ≈ 6.8×.</p></div>
+    <div class="gl" id="g-psscale"><a class="back" href="#s2">↩ back</a><h4>FTA P/S Sentiment Scale</h4><div class="f">&gt;30 Euphoric · &gt;18 Excited · &gt;8 Optimistic · 4–8 Aware · &lt;4 Cautious · &lt;2 Pessimistic</div><p>A shorthand for how much optimism a sales multiple already assumes. Figma moved from "Euphoric" (Aug 2025) to "Aware" (today).</p></div>
+    <div class="gl" id="g-evs"><a class="back" href="#s1">↩ back</a><h4>EV/Sales</h4><div class="f">EV/Sales = (Market Cap + Debt − Cash) ÷ Revenue</div><p>Like P/S, but it removes the company's cash pile. That matters for Figma, where net cash is 17% of market value. 7.94B ÷ 1.498B (FY26 guide) ≈ 5.3×.</p></div>
+    <div class="gl" id="g-ev"><a class="back" href="#s2">↩ back</a><h4>Enterprise Value (EV)</h4><div class="f">EV = Market Cap + Total Debt − Cash &amp; Investments</div><p>The theoretical price to buy the whole business and keep its cash. This is the basis for EV multiples.</p></div>
+    <div class="gl" id="g-evebitda"><a class="back" href="#s9">↩ back</a><h4>EV/EBITDA</h4><div class="f">EV ÷ (Earnings before interest, taxes, depreciation &amp; amortization)</div><p>A cash-earnings multiple that works across capital structures. It is "n/m" (not meaningful) for Figma because GAAP EBITDA is negative after stock-based pay.</p></div>
+    <div class="gl" id="g-pe"><a class="back" href="#s1">↩ back</a><h4>P/E (Price-to-Earnings)</h4><div class="f">P/E = Share Price ÷ Earnings Per Share</div><p>Dollars paid per dollar of profit. Figma's GAAP P/E is undefined (losses), so we quote forward non-GAAP P/E.</p></div>
+    <div class="gl" id="g-fpe"><a class="back" href="#s2">↩ back</a><h4>Forward P/E (non-GAAP)</h4><div class="f">Price ÷ Next-12-Month Adjusted EPS = $17.85 ÷ $0.30 ≈ 59.5×</div><p>Uses analysts' adjusted EPS, which excludes stock-based pay. It flatters companies that pay staff heavily in stock.</p></div>
+    <div class="gl" id="g-ndr"><a class="back" href="#s10">↩ back</a><h4>Net Dollar Retention (NDR)</h4><div class="f">NDR = ARR today from customers who had &gt;$10K ARR a year ago ÷ their ARR a year ago</div><p>Above 100% means existing customers spend more each year, even after churn. Figma's 131% means last year's cohort now spends 31% more.</p></div>
+    <div class="gl" id="g-grr"><a class="back" href="#s4">↩ back</a><h4>Gross Retention Rate (GRR)</h4><div class="f">GRR = ARR kept from last year's customers (excluding upsell) ÷ last year's ARR</div><p>Measures churn and downgrades only. Figma reports it in the "mid- to high-90s."</p></div>
+    <div class="gl" id="g-arr"><a class="back" href="#s4">↩ back</a><h4>ARR (Annual Recurring Revenue)</h4><div class="f">ARR = Annualized value of active subscription contracts</div><p>The run-rate of subscription revenue. Figma uses it to tier customers ($10K+, $100K+, $1M+).</p></div>
+    <div class="gl" id="g-fcf"><a class="back" href="#s4">↩ back</a><h4>Free Cash Flow (FCF) &amp; FCF Margin</h4><div class="f">FCF = Operating Cash Flow − CapEx − Capitalized Software · FCF Margin = FCF ÷ Revenue</div><p>Cash the business produces after reinvesting. Note it adds back stock-based pay, which is a real cost to shareholders through dilution.</p></div>
+    <div class="gl" id="g-sbc"><a class="back" href="#s1">↩ back</a><h4>Stock-Based Compensation (SBC)</h4><div class="f">SBC-adjusted FCF = FCF − SBC expense</div><p>Paying employees in stock instead of cash. It does not reduce cash, but it dilutes owners. Figma's SBC is about 41% of revenue, very high even for software, where 10–25% is typical.</p></div>
+    <div class="gl" id="g-nongaap"><a class="back" href="#s4">↩ back</a><h4>Non-GAAP</h4><div class="f">Non-GAAP = GAAP results ± SBC, amortization, one-time items</div><p>Management's adjusted view. It is useful for seeing operating trends, but it hides the cost of stock pay.</p></div>
+    <div class="gl" id="g-gm"><a class="back" href="#s1">↩ back</a><h4>Gross Margin</h4><div class="f">Gross Margin = (Revenue − Cost of Revenue) ÷ Revenue</div><p>What is left after the direct cost of serving customers: hosting, AI inference and support. Figma's fall from 92% to 82% (non-GAAP) comes from AI computing costs.</p></div>
+    <div class="gl" id="g-inference"><a class="back" href="#s7">↩ back</a><h4>Inference Cost</h4><div class="f">Cost per AI request × number of requests</div><p>The compute bill each time an AI model answers a request. It scales with usage, unlike traditional software, which costs almost nothing per extra user.</p></div>
+    <div class="gl" id="g-drawdown"><a class="back" href="#s4">↩ back</a><h4>AI Credits &amp; Drawdown Agreements</h4><div class="f">Committed credit pool ÷ contract term = flexible monthly use</div><p>Customers buy a pool of AI credits and use them as needed rather than in fixed monthly bundles. Drawdowns were 80% of eligible add-on purchases after August 2026.</p></div>
+    <div class="gl" id="g-mcp"><a class="back" href="#s3">↩ back</a><h4>MCP (Model Context Protocol) Server</h4><div class="f">AI agent ⇄ MCP ⇄ Figma files (read &amp; write)</div><p>An open standard that lets outside AI tools such as Claude, Cursor and ChatGPT read Figma designs and write back into them. It is a measure of whether AI tools route work <i>through</i> Figma.</p></div>
+    <div class="gl" id="g-tam"><a class="back" href="#s2">↩ back</a><h4>TAM (Total Addressable Market)</h4><div class="f">TAM = Potential users × price per user</div><p>The maximum revenue if a company won every possible customer. Figma's $33B figure is based on its own pricing applied to IDC workforce counts.</p></div>
+    <div class="gl" id="g-cagr"><a class="back" href="#s2">↩ back</a><h4>CAGR</h4><div class="f">CAGR = (End ÷ Start)^(1 ÷ years) − 1</div><p>The steady yearly growth rate that links two values. FY23→FY25 revenue: (1,055.8 ÷ 504.9)^(1/2) − 1 = 44.6%.</p></div>
+    <div class="gl" id="g-oplev"><a class="back" href="#s4">↩ back</a><h4>Operating Leverage</h4><div class="f">Operating margin rises when Revenue growth &gt; Operating cost growth</div><p>Fixed costs spread over more revenue. Figma has leverage in opex (+35% vs +43%) but not in cost of revenue (+88%).</p></div>
+    <div class="gl" id="g-r40"><a class="back" href="#s4">↩ back</a><h4>Rule of 40</h4><div class="f">Revenue growth % + FCF margin % ≥ 40</div><p>A rough health test for software companies. Figma: 43% + 11% = 54 (Q3), or 42% + 16% = 58 (TTM).</p></div>
+    <div class="gl" id="g-current"><a class="back" href="#s4">↩ back</a><h4>Current Ratio</h4><div class="f">Current Assets ÷ Current Liabilities = 2,067.5 ÷ 844.2 = 2.45×</div><p>Short-term liquidity. Above 1.5× is comfortable. Figma's largest current liability is deferred revenue, which is service owed, not cash owed.</p></div>
+    <div class="gl" id="g-netcash"><a class="back" href="#s1">↩ back</a><h4>Net Cash</h4><div class="f">Cash + Marketable Securities − Total Debt (incl. leases) = $1.72B − $0.10B</div><p>About $3.02 per share of Figma's $17.85 price is cash.</p></div>
+    <div class="gl" id="g-dual"><a class="back" href="#s3">↩ back</a><h4>Dual-Class Shares</h4><div class="f">Class A = 1 vote · Class B = 15 votes</div><p>Lets founders keep control with a minority of the economic ownership. Field controls 72.3% of the vote including proxies.</p></div>
+    <div class="gl" id="g-10b5"><a class="back" href="#s2">↩ back</a><h4>10b5-1 Plan</h4><div class="f">Pre-scheduled insider trades set while not holding inside information</div><p>Sales under these plans are a weaker signal than opportunistic sales. Open-market <i>buys</i>, like Andrew Reed's $36.5M, are a stronger one.</p></div>
+    <div class="gl" id="g-13f"><a class="back" href="#s2">↩ back</a><h4>13F Filing</h4><div class="f">Quarterly SEC report of US equity holdings by managers with &gt;$100M</div><p>Shows which institutions are buying or selling, with a 45-day lag.</p></div>
+    <div class="gl" id="g-short"><a class="back" href="#s2">↩ back</a><h4>Short Interest &amp; Days to Cover</h4><div class="f">Days to Cover = Shares Short ÷ Avg Daily Volume</div><p>How crowded the bearish bet is. 9.6% of float at 2.6 days is moderate.</p></div>
+    <div class="gl" id="g-gaps"><a class="back" href="#s9">↩ back</a><h4>Growth-Adjusted P/S</h4><div class="f">P/S ÷ Revenue growth % (e.g., 6.82 ÷ 42.8 = 0.16)</div><p>Puts fast and slow growers on the same scale. Lower is cheaper per unit of growth.</p></div>
+    <div class="gl" id="g-pw"><a class="back" href="#s6">↩ back</a><h4>Probability-Weighted Target</h4><div class="f">Σ (Scenario price × probability)</div><p>The expected value across bull, base and bear outcomes. Each scenario price = (revenue × EV/Sales + projected net cash) ÷ projected diluted shares.</p></div>
+    <div class="gl" id="g-cred"><a class="back" href="#s5">↩ back</a><h4>Credibility Score</h4><div class="f">10 = clear beat · 7–9 = met/beat with caveat · 4–6 = mixed · &lt;4 = miss</div><p>Our judgment of how reliably management delivers what it guides to, including caveats such as margin quality.</p></div>
+    <div class="gl" id="g-method"><a class="back" href="#s1">↩ back</a><h4>Methodology &amp; Sources</h4><p><b>Primary:</b> Figma 8-K earnings releases (Q2'25–Q3'26), the Q3'26 10-Q, the 2026 proxy and the Q3'26 earnings call transcript. <b>Market data:</b> stockanalysis.com (S&amp;P Global) and Tradier quotes/history as of the Dec 3, 2026 close. <b>Secondary:</b> Earnings Whispers, finviz, 247wallst, Motley Fool, TechCrunch, davemanuel.com (13F aggregation) and Mordor Intelligence. Forward figures are FTA estimates unless labeled consensus. Not investment advice.</p></div>
+  </div>
+</section>
+
+<div class="foot">FTA Research · Foundational Trading Academy · FIG Investment Report · Dec 3, 2026<br>For educational purposes only. Not a recommendation to buy or sell any security. Data may contain errors; verify against primary filings.</div>
+</div>
+</main>
+</div>
+
+<div class="modal" id="modal"><div class="modal-box"><button class="modal-close" id="mclose" aria-label="Close">×</button><h4 id="mtitle"></h4><div class="modal-cv"><canvas id="mcanvas"></canvas></div></div></div>
+<script>
+const G='#145A22',DG='#0A3A14',GOLD='#FCC55B',GD='#e0a838',RED='#a8341f',MUT='#5d6155',FOR='#243D27';
+Chart.defaults.font.family="'Quicksand',sans-serif";Chart.defaults.font.size=11;Chart.defaults.color=MUT;
+Chart.defaults.plugins.legend.labels.boxWidth=10;Chart.defaults.maintainAspectRatio=false;
+const Q6=["Q2'25","Q3'25","Q4'25","Q1'26","Q2'26","Q3'26"];
+const Q7=["Q1'25",...Q6];
+const noLeg={plugins:{legend:{display:false}}};
+const cfg={
+ tam:{type:'line',data:{labels:['2026','2027','2028','2029','2030','2031','2032'],datasets:[{label:'UI/UX software market ($B)',data:[2.91,3.83,5.03,6.61,8.69,11.42,15.07],borderColor:G,backgroundColor:'rgba(20,90,34,.12)',fill:true,tension:.3}]},options:noLeg},
+ mcap:{type:'bar',data:{labels:['FIG','WIX','MNDY','TEAM','ADBE','CRM'],datasets:[{label:'Market cap ($B)',data:[9.56,2.69,2.97,35.8,84.78,150.46],backgroundColor:[GOLD,G,G,G,FOR,FOR]}]},options:{plugins:{legend:{display:false}},scales:{y:{type:'logarithmic'}}}},
+ psHist:{type:'bar',data:{labels:["Q3'25","Q4'25","Q1'26","Q2'26","Q3'26","Now"],datasets:[{label:'P/S (TTM)',data:[26.22,17.54,9.50,7.46,8.01,6.82],backgroundColor:[RED,GD,GD,G,G,GOLD]}]},options:{plugins:{legend:{display:false}}}},
+ price:{type:'line',data:{labels:["Jul'25","Aug","Sep","Oct","Nov","Dec","Jan'26","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec*"],datasets:[{label:'Monthly close ($)',data:[115.5,70.28,51.87,49.84,35.97,37.37,25.92,29.39,21.14,17.70,25.50,18.09,24.32,27.49,21.02,21.65,17.07,17.85],borderColor:G,backgroundColor:'rgba(20,90,34,.1)',fill:true,tension:.25,pointRadius:2},{label:'IPO price $33',data:Array(18).fill(33),borderColor:GOLD,borderDash:[6,4],pointRadius:0}]}},
+ inst:{type:'bar',data:{labels:['D.E. Shaw','BlackRock','T. Rowe','Two Sigma','Index','Sequoia','Greylock','Fidelity','Citadel'],datasets:[{label:'Position change %',data:[226,101,74,39,-5,-15,-45,-69,-70],backgroundColor:c=>c.raw>=0?G:RED}]},options:{indexAxis:'y',plugins:{legend:{display:false}}}},
+ analyst:{type:'bar',data:{labels:['Stifel','Goldman','Median','Consensus','Morgan Stanley','Citi','Price'],datasets:[{label:'Target ($)',data:[22,26,26,27.41,33,34,17.85],backgroundColor:[G,G,GD,GD,G,G,RED]}]},options:{indexAxis:'y',plugins:{legend:{display:false}}}},
+ rev:{type:'bar',data:{labels:["Q1'24","Q2'24","Q3'24","Q4'24",...Q7],datasets:[{label:'Revenue ($M)',data:[156.2,177.2,198.6,217.0,228.2,249.6,274.2,303.8,333.4,370.1,391.4],backgroundColor:G,yAxisID:'y'},{label:'YoY %',type:'line',data:[null,null,null,null,46.1,40.9,38.0,40.0,46.1,48.3,42.8],borderColor:GOLD,backgroundColor:GOLD,yAxisID:'y1',tension:.3}]},options:{scales:{y:{beginAtZero:true},y1:{position:'right',grid:{display:false},min:0,max:60}}}},
+ geo:{type:'doughnut',data:{labels:['United States','International'],datasets:[{data:[182.8,208.6],backgroundColor:[G,GOLD],borderColor:'#fff'}]},options:{plugins:{legend:{position:'right'}},cutout:'58%'}},
+ cf:{type:'bar',data:{labels:Q7,datasets:[{label:'Operating CF',data:[97.2,62.5,51.2,39.9,97.3,60.9,48.4],backgroundColor:G},{label:'Free CF',data:[96.3,60.6,49.0,38.5,88.6,53.2,41.5],backgroundColor:GOLD}]}},
+ sbc:{type:'bar',data:{labels:["Q3'25","Q4'25","Q1'26","Q2'26","Q3'26"],datasets:[{label:'SBC ($M)',data:[162.6,null,169.0,147.5,158.6],backgroundColor:RED},{label:'Free CF ($M)',data:[49.0,38.5,88.6,53.2,41.5],backgroundColor:G}]}},
+ annual:{type:'bar',data:{labels:['FY23','FY24','FY25','FY26E','FY27E'],datasets:[{label:'Revenue ($M)',data:[504.9,749.0,1055.8,1498,1840],backgroundColor:[G,G,G,GOLD,GD]}]},options:noLeg},
+ costs:{type:'bar',data:{labels:['Revenue','Cost of rev.','R&D','S&M','G&A','Total opex','Op. income'],datasets:[{label:'YoY growth %',data:[42.8,88.5,47.3,39.4,1.7,35.2,38.2],backgroundColor:[GOLD,RED,G,G,G,FOR,GD]}]},options:noLeg},
+ margin:{type:'line',data:{labels:Q6,datasets:[{label:'Non-GAAP gross %',data:[90,86,86,82,85,82],borderColor:G,backgroundColor:G,tension:.3},{label:'Non-GAAP op. %',data:[4.6,12.4,14.5,15.6,9.8,12.0],borderColor:GOLD,backgroundColor:GOLD,tension:.3},{label:'FCF margin %',data:[24.3,17.9,12.7,26.6,14.4,10.6],borderColor:RED,backgroundColor:RED,tension:.3}]}},
+ netinc:{type:'bar',data:{labels:Q6,datasets:[{label:'GAAP net income',data:[28.2,-250,-226.6,-142.4,-112.2,-81.3],backgroundColor:RED},{label:'Non-GAAP net income',data:[19.8,62.4,43.0,56.5,42.6,53.7],backgroundColor:G}]}},
+ beat:{type:'bar',data:{labels:["Q3'25","Q4'25","Q1'26","Q2'26","Q3'26"],datasets:[{label:'Guide high',data:[265,294,317,350,375],backgroundColor:'rgba(36,61,39,.35)'},{label:'Actual',data:[274.2,303.8,333.4,370.1,391.4],backgroundColor:G}]},options:{scales:{y:{min:200}}}},
+ eps:{type:'bar',data:{labels:Q6,datasets:[{label:'EPS actual ($)',data:[0.00,0.10,0.08,0.10,0.08,0.10],backgroundColor:G,yAxisID:'y'},{label:'EPS consensus ($)',data:[0.09,0.045,0.07,0.06,0.04,0.05],backgroundColor:'rgba(36,61,39,.3)',yAxisID:'y'},{label:'1-day move %',type:'line',data:[-19.9,4.5,6.9,13.2,-14.8,-16.7],borderColor:GOLD,backgroundColor:GOLD,yAxisID:'y1'}]},options:{scales:{y:{min:0,max:0.12},y1:{position:'right',grid:{display:false}}}}},
+ scen:{type:'bar',data:{labels:['1-Year','3-Year','5-Year'],datasets:[{label:'Bull',data:[29.37,40.17,57.94],backgroundColor:G},{label:'Base',data:[20.45,25.40,31.05],backgroundColor:GOLD},{label:'Bear',data:[12.61,12.05,9.19],backgroundColor:RED},{label:'Current $17.85',type:'line',data:[17.85,17.85,17.85],borderColor:DG,borderDash:[6,4],pointRadius:0}]}},
+ pw:{type:'bar',data:{labels:['Price now','PW 1-Yr','Street PT','PW 3-Yr','PW 5-Yr'],datasets:[{label:'$ per share',data:[17.85,20.72,27.41,25.75,29.87],backgroundColor:[RED,GOLD,FOR,G,G]}]},options:noLeg},
+ guide:{type:'bar',data:{labels:['Feb 26','May 26','Aug 26','Nov 26'],datasets:[{label:'FY26 revenue guide ($B)',data:[1.370,1.425,1.465,1.498],backgroundColor:G,yAxisID:'y'},{label:'Non-GAAP OI guide ($M)',type:'line',data:[105,130,130,160.5],borderColor:GOLD,backgroundColor:GOLD,yAxisID:'y1'}]},options:{scales:{y:{min:1.3,max:1.55},y1:{position:'right',grid:{display:false},min:80,max:180}}}},
+ events:{type:'bar',data:{labels:["Q4'25 print","Google Stitch","Apr 8–10","Krieger exit","Claude Design","Q1'26 print","Q2'26 print","Q3'26 print"],datasets:[{label:'Move %',data:[6.9,-8.0,-14.3,10.4,-6.9,13.2,-14.8,-16.7],backgroundColor:c=>c.raw>=0?G:RED}]},options:noLeg},
+ scatter:{type:'bubble',data:{datasets:[{label:'FIG',data:[{x:42.8,y:6.82,r:9}],backgroundColor:GOLD,borderColor:GD},{label:'TEAM',data:[{x:23.7,y:5.15,r:14}],backgroundColor:'rgba(20,90,34,.55)'},{label:'MNDY',data:[{x:19.2,y:2.08,r:6}],backgroundColor:'rgba(20,90,34,.55)'},{label:'ADBE',data:[{x:12.9,y:3.27,r:21}],backgroundColor:'rgba(36,61,39,.55)'},{label:'CRM',data:[{x:13.4,y:3.18,r:26}],backgroundColor:'rgba(36,61,39,.4)'},{label:'WIX',data:[{x:12.9,y:1.23,r:6}],backgroundColor:'rgba(168,52,31,.5)'}]},options:{scales:{x:{title:{display:true,text:'Revenue growth YoY %'}},y:{title:{display:true,text:'P/S'},min:0}}}},
+ fcfm:{type:'bar',data:{labels:['FIG','ADBE','TEAM','MNDY','WIX','CRM'],datasets:[{label:'FCF margin %',data:[16.0,40.8,24.1,15.6,16.3,31.9],backgroundColor:G},{label:'Net margin %',data:[-40.2,28.1,1.3,10.1,-8.5,21.2],backgroundColor:c=>c.raw>=0?GOLD:RED}]}},
+ ndr:{type:'line',data:{labels:Q6,datasets:[{label:'NDR %',data:[129,131,136,139,136,131],borderColor:G,backgroundColor:'rgba(20,90,34,.12)',fill:true,tension:.3},{label:'Thesis floor 125%',data:Array(6).fill(125),borderColor:RED,borderDash:[6,4],pointRadius:0}]},options:{scales:{y:{min:115,max:145}}}},
+ cust:{type:'bar',data:{labels:Q6,datasets:[{label:'>$10K ARR',data:[11906,12910,13861,15218,15964,16566],backgroundColor:G,yAxisID:'y'},{label:'>$100K ARR',type:'line',data:[1119,1262,1405,1525,1635,1717],borderColor:GOLD,backgroundColor:GOLD,yAxisID:'y1'}]},options:{scales:{y:{beginAtZero:true},y1:{position:'right',grid:{display:false},beginAtZero:true}}}},
+ gmgp:{type:'bar',data:{labels:Q6,datasets:[{label:'Non-GAAP gross profit ($M)',data:[224.6,236.9,261.3,273.4,314.0,321.1],backgroundColor:G,yAxisID:'y'},{label:'Non-GAAP GM %',type:'line',data:[90,86,86,82,85,82],borderColor:RED,backgroundColor:RED,yAxisID:'y1'}]},options:{scales:{y1:{position:'right',grid:{display:false},min:75,max:95}}}},
+ ai:{type:'bar',data:{labels:['Jun 30, 2026','Jul 31, 2026','Oct 31, 2026'],datasets:[{label:'Using Figma agent weekly %',data:[null,50,65],backgroundColor:G},{label:'Consuming AI credits weekly %',data:[80,null,80],backgroundColor:GOLD}]},options:{scales:{y:{min:0,max:100}}}}
+};
+function clone(o){return JSON.parse(JSON.stringify(o,(k,v)=>typeof v==='function'?undefined:v));}
+function build(key,canvas){const c=cfg[key];const d={type:c.type,data:{labels:c.data.labels,datasets:c.data.datasets.map(ds=>Object.assign({},ds))},options:Object.assign({responsive:true,maintainAspectRatio:false},c.options||{})};return new Chart(canvas,d);}
+document.querySelectorAll('.chart-box').forEach(b=>{const k=b.dataset.chart;if(cfg[k])build(k,b.querySelector('canvas'));});
+let mChart=null;const modal=document.getElementById('modal');
+document.querySelectorAll('.chart-box').forEach(b=>b.addEventListener('click',e=>{if(e.target.tagName==='A')return;const k=b.dataset.chart;if(!cfg[k])return;document.getElementById('mtitle').textContent=b.dataset.title||k;modal.classList.add('open');if(mChart)mChart.destroy();mChart=build(k,document.getElementById('mcanvas'));}));
+function closeM(){modal.classList.remove('open');if(mChart){mChart.destroy();mChart=null;}}
+document.getElementById('mclose').onclick=closeM;modal.addEventListener('click',e=>{if(e.target===modal)closeM();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM();});
+document.querySelectorAll('.card-h').forEach(h=>h.addEventListener('click',e=>{if(e.target.tagName==='A')return;h.parentElement.classList.toggle('collapsed');}));
+document.querySelectorAll('a[href^="#g-"]').forEach(a=>a.addEventListener('click',()=>{const t=document.querySelector(a.getAttribute('href'));if(t){const c=t.closest('.card');if(c)c.classList.remove('collapsed');}}));
+</script>
+</body>
+</html>
