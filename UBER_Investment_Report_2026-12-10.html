@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UBER Investment Report — Uber Technologies | FTA Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Questrial&family=Quicksand:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --green:#145A22;--dark-green:#0A3A14;--forest:#243D27;--gold:#FCC55B;--gold-deep:#e0a838;
+  --beige:#EDE8E0;--beige-card:#f6f3ed;--ink:#23241f;--muted:#5d6155;--red:#a8341f;--line:#d8d1c4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Quicksand',sans-serif;background:var(--beige);color:var(--ink);line-height:1.65;font-size:15.5px}
+a{color:var(--green);font-weight:600;text-decoration:none;border-bottom:1px dotted var(--green)}
+a:hover{color:var(--gold-deep);border-color:var(--gold-deep)}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:262px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;background:linear-gradient(180deg,#071f0b,#0A3A14 40%,#145A22);border-right:3px solid var(--gold);color:#fff;padding:28px 20px}
+.brand{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:28px;font-weight:600;color:var(--gold);line-height:1.1}
+.brand small{display:block;font-family:'Questrial',sans-serif;font-style:normal;font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:#cfe3d1;margin-top:6px}
+.ticker-box{margin:22px 0;background:rgba(255,255,255,.07);border:1px solid rgba(252,197,91,.45);border-radius:12px;padding:14px}
+.ticker-box .sym{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--gold)}
+.ticker-box .nm{font-size:12px;color:#d7e6d9}
+.ticker-box .px{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:600;margin-top:6px}
+.ticker-box .chg{font-family:'JetBrains Mono',monospace;font-size:12px;color:#9fe0a9}
+.nav a{display:flex;gap:10px;align-items:center;color:#e8f1e9;border:none;font-weight:500;font-size:13.5px;padding:7px 8px;border-radius:8px;margin-bottom:2px}
+.nav a:hover{background:rgba(252,197,91,.15);color:var(--gold)}
+.nav .n{font-family:'JetBrains Mono',monospace;font-size:11px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(252,197,91,.6);border-radius:6px;color:var(--gold);flex-shrink:0}
+.side-foot{margin-top:20px;font-size:11px;color:#b8cdb9;line-height:1.5}
+.main{flex:1;min-width:0}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--dark-green),var(--green) 60%);color:#fff;padding:54px 48px 46px;border-bottom:4px solid var(--gold)}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(252,197,91,.35),rgba(252,197,91,0) 70%)}
+.hero .eyebrow{font-family:'Questrial',sans-serif;letter-spacing:3px;text-transform:uppercase;font-size:12px;color:var(--gold)}
+.hero h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:48px;line-height:1.08;margin:10px 0 12px;max-width:820px;position:relative;z-index:1}
+.hero p{max-width:760px;color:#e3efe4;font-size:16px;position:relative;z-index:1}
+.verdict{display:inline-flex;gap:12px;align-items:center;margin-top:20px;background:var(--gold);color:var(--dark-green);font-family:'Questrial',sans-serif;text-transform:uppercase;letter-spacing:1.5px;font-size:13px;font-weight:700;padding:9px 18px;border-radius:999px;position:relative;z-index:1}
+.verdict .score{font-family:'JetBrains Mono',monospace;background:var(--dark-green);color:var(--gold);padding:3px 10px;border-radius:999px}
+.hero .meta{margin-top:16px;font-size:12.5px;color:#cfe3d1;position:relative;z-index:1}
+.kpi-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:18px 48px;background:var(--beige)}
+.kpi{background:var(--beige-card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .l{font-family:'Questrial',sans-serif;text-transform:uppercase;letter-spacing:1.2px;font-size:10.5px;color:var(--muted)}
+.kpi .v{font-family:'JetBrains Mono',monospace;font-size:21px;font-weight:600;color:var(--green);margin-top:2px}
+.kpi .s{font-size:11.5px;color:var(--muted)}
+.content{max-width:1080px;margin:0 auto;padding:16px 48px 60px}
+.card{background:var(--beige-card);border:1px solid var(--line);border-radius:14px;margin:22px 0;overflow:hidden;box-shadow:0 2px 10px rgba(10,58,20,.05)}
+.card-h{display:flex;align-items:center;gap:14px;padding:16px 20px;border-left:5px solid var(--green);cursor:pointer;user-select:none;background:linear-gradient(90deg,rgba(20,90,34,.06),transparent)}
+.badge{width:34px;height:34px;border-radius:9px;background:var(--green);color:var(--gold);font-family:'JetBrains Mono',monospace;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.card-h h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:27px;color:var(--dark-green);flex:1;line-height:1.15}
+.chev{font-size:18px;color:var(--green);transition:transform .25s}
+.card.collapsed .chev{transform:rotate(-90deg)}
+.card.collapsed .card-b{display:none}
+.card-b{padding:6px 24px 24px}
+.card-b h3{font-family:'Questrial',sans-serif;text-transform:uppercase;letter-spacing:1.6px;font-size:13px;color:var(--green);margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:5px}
+.card-b p{margin:8px 0}
+.card-b ul{margin:8px 0 8px 22px}
+.card-b li{margin:4px 0}
+.thesis{font-family:'Cormorant Garamond',serif;font-size:24px;line-height:1.35;font-weight:500;border-left:4px solid var(--gold);padding:14px 20px;margin:14px 0;background:rgba(252,197,91,.09);color:var(--dark-green)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.chip{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 13px;min-width:128px;flex:1 1 128px}
+.chip .l{font-family:'Questrial',sans-serif;text-transform:uppercase;letter-spacing:1px;font-size:10px;color:var(--muted)}
+.chip .v{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:600;color:var(--green)}
+.chip .v.neg{color:var(--red)}
+.callout{background:rgba(252,197,91,.14);border:1px solid var(--gold);border-radius:10px;padding:13px 16px;margin:14px 0}
+.callout.note{background:rgba(20,90,34,.07);border-color:rgba(20,90,34,.35)}
+.callout b.t{font-family:'Questrial',sans-serif;text-transform:uppercase;letter-spacing:1.2px;font-size:11.5px;color:var(--dark-green);display:block;margin-bottom:3px}
+.tbl-wrap{overflow-x:auto;margin:12px 0;border-radius:10px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{background:var(--green);color:#fff;font-family:'Questrial',sans-serif;text-transform:uppercase;letter-spacing:.8px;font-size:11px;text-align:left;padding:10px 11px;white-space:nowrap}
+td{padding:9px 11px;border-top:1px solid #ece6db;vertical-align:top}
+tr:nth-child(even) td{background:#faf8f3}
+tr:hover td{background:rgba(252,197,91,.16)}
+td.num{font-family:'JetBrains Mono',monospace;white-space:nowrap}
+.pos{color:var(--green);font-weight:600}.negv{color:var(--red);font-weight:600}
+tr.hl td{background:rgba(20,90,34,.08)!important;font-weight:600}
+.score-pill{font-family:'JetBrains Mono',monospace;font-size:12px;padding:2px 8px;border-radius:999px;background:rgba(20,90,34,.12);color:var(--green);font-weight:700;white-space:nowrap}
+.score-pill.mid{background:rgba(252,197,91,.3);color:#7a5a12}
+.score-pill.low{background:rgba(168,52,31,.12);color:var(--red)}
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.chart-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;cursor:zoom-in;position:relative}
+.chart-box.solo{max-width:420px}
+.chart-box .ct{display:flex;justify-content:space-between;align-items:center;font-family:'Questrial',sans-serif;text-transform:uppercase;letter-spacing:1.2px;font-size:11px;color:var(--dark-green);margin-bottom:6px;gap:8px}
+.zoom{font-size:9.5px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 6px;background:var(--beige-card);white-space:nowrap}
+.chart-box .cv{position:relative;height:160px}
+.chart-src{font-size:10.5px;color:var(--muted);margin-top:4px}
+.modal{position:fixed;inset:0;background:rgba(7,31,11,.78);display:none;align-items:center;justify-content:center;z-index:1000;padding:24px}
+.modal.open{display:flex}
+.modal-box{background:var(--beige-card);border:2px solid var(--gold);border-radius:16px;width:min(1000px,100%);padding:18px 22px;position:relative}
+.modal-box h4{font-family:'Questrial',sans-serif;text-transform:uppercase;letter-spacing:1.5px;color:var(--dark-green);font-size:13px;margin-bottom:10px}
+.modal-close{position:absolute;right:14px;top:10px;background:var(--green);color:var(--gold);border:none;border-radius:8px;width:32px;height:32px;font-size:18px;cursor:pointer}
+.modal-cv{position:relative;height:min(62vh,520px)}
+.scen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+.scen{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;border-top:5px solid var(--gold)}
+.scen.bull{border-top-color:var(--green)}.scen.bear{border-top-color:var(--red)}
+.scen .hd{display:flex;justify-content:space-between;align-items:center}
+.scen .nm{font-family:'Questrial',sans-serif;text-transform:uppercase;letter-spacing:1.4px;font-size:12px;color:var(--muted)}
+.scen .prob{font-family:'JetBrains Mono',monospace;font-size:11.5px;background:var(--beige);border-radius:999px;padding:2px 9px;font-weight:600}
+.scen .pt{font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:700;color:var(--green);margin:6px 0 2px}
+.scen.bear .pt{color:var(--red)}.scen.base .pt{color:#9a6c10}
+.scen .ud{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)}
+.scen ul{margin:8px 0 0 18px;font-size:13.5px}
+.horizon{font-family:'Questrial',sans-serif;text-transform:uppercase;letter-spacing:2px;font-size:12.5px;color:var(--dark-green);margin-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.horizon span.w{font-family:'JetBrains Mono',monospace;letter-spacing:0;color:var(--green);font-weight:700}
+.risk{background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:14px 16px;margin:12px 0}
+.risk h4{color:var(--red);font-family:'Questrial',sans-serif;font-size:15px;letter-spacing:.5px;margin-bottom:6px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.tag{font-family:'JetBrains Mono',monospace;font-size:11px;padding:2px 9px;border-radius:999px;background:rgba(168,52,31,.09);color:var(--red);border:1px solid rgba(168,52,31,.25)}
+.tag.g{background:rgba(20,90,34,.08);color:var(--green);border-color:rgba(20,90,34,.25)}
+.tag.y{background:rgba(252,197,91,.22);color:#7a5a12;border-color:rgba(224,168,56,.5)}
+.timeline{position:relative;margin:16px 0 6px 8px;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:7px;top:4px;bottom:4px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--green),var(--gold))}
+.tl{position:relative;margin-bottom:18px}
+.tl::before{content:"";position:absolute;left:-28px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--gold);border:3px solid var(--green)}
+.tl .d{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);font-weight:600}
+.tl .e{font-weight:700}
+.tl .x{color:var(--muted);font-size:14px}
+.gl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin:10px 0;scroll-margin-top:20px}
+.gl h4{font-family:'Questrial',sans-serif;color:var(--dark-green);font-size:15px;letter-spacing:.4px}
+.gl .f{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:var(--beige);border-radius:6px;padding:3px 8px;display:inline-block;margin:4px 0}
+.gl .back{font-size:12px;float:right}
+.gl:target{border-color:var(--gold);box-shadow:0 0 0 3px rgba(252,197,91,.4)}
+.foot{font-size:12px;color:var(--muted);text-align:center;margin-top:30px;line-height:1.6}
+@media (max-width:880px){.chart-grid,.scen-grid{grid-template-columns:1fr}.chart-box.solo{max-width:none}}
+@media (max-width:780px){.sidebar{display:none}.kpi-strip{grid-template-columns:repeat(3,1fr);padding:14px 16px}.content{padding:10px 16px 40px}.hero{padding:38px 20px}.hero h1{font-size:34px}}
+</style>
+</head>
+<body>
+
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand">FTA Research<small>Foundational Trading Academy</small></div>
+  <div class="ticker-box">
+    <div class="sym">UBER</div>
+    <div class="nm">Uber Technologies, Inc. · NYSE</div>
+    <div class="px">$60.55</div>
+    <div class="chg">Close Dec 10, 2026 · −1.7% day · −41% from ATH</div>
+  </div>
+  <nav class="nav">
+    <a href="#s1"><span class="n">01</span>Executive Summary</a>
+    <a href="#s2"><span class="n">02</span>Micro &amp; Valuation</a>
+    <a href="#s3"><span class="n">03</span>Moat &amp; Management</a>
+    <a href="#s4"><span class="n">04</span>Financial Deep Dive</a>
+    <a href="#s5"><span class="n">05</span>Earnings Tracker</a>
+    <a href="#s6"><span class="n">06</span>Scenarios</a>
+    <a href="#s7"><span class="n">07</span>Risks &amp; Anti-Thesis</a>
+    <a href="#s8"><span class="n">08</span>Catalyst Timeline</a>
+    <a href="#s9"><span class="n">09</span>Comparable Companies</a>
+    <a href="#s10"><span class="n">10</span>First-Principles KPIs</a>
+    <a href="#s11"><span class="n">11</span>Glossary &amp; Method</a>
+  </nav>
+  <div class="side-foot">Report date: Dec 10, 2026<br>Data through Q3 2026 (reported Nov 4, 2026) and the Dec 10, 2026 close. Not investment advice.</div>
+</aside>
+
+<main class="main">
+<header class="hero">
+  <div class="eyebrow">Deep-Dive Equity Research · Internet Platforms / Mobility &amp; Delivery</div>
+  <h1>Uber: Priced Like a Robotaxi Casualty, Paid Like a Toll Road</h1>
+  <p>Gross bookings have grown 20% or more for five straight quarters. Free cash flow hit a record $10.4B over the last twelve months, and the CEO bought $10M of stock with his own money in September. Yet the stock sits at a 20-month low, near 13× next year's earnings. The market is pricing in robotaxis cutting Uber out. We think it is overpricing that risk while underpricing the cash machine — but the Waymo split, a debt-funded $14.8B Delivery Hero deal and a driver shortage abroad are real problems, not noise.</p>
+  <div class="verdict">Verdict: Contrarian Bull · Conviction <span class="score">7 / 10</span></div>
+  <div class="meta">Price $60.55 (Dec 10, 2026 close) · Market cap ≈ $123.5B · Enterprise value ≈ $131B · 52-week range $60.47 – $88.24 · All-time high $101.99 (Sep 2025) · Next report Feb 3, 2027 (pre-market)</div>
+</header>
+
+<section class="kpi-strip">
+  <div class="kpi"><div class="l">Share Price</div><div class="v">$60.55</div><div class="s">−26% YTD · 52-wk low</div></div>
+  <div class="kpi"><div class="l">Market Cap</div><div class="v">$123.5B</div><div class="s">≈2.04B shares</div></div>
+  <div class="kpi"><div class="l">Gross Bookings YoY</div><div class="v">+20%</div><div class="s">Q3'26 · $59.8B</div></div>
+  <div class="kpi"><div class="l">FCF (TTM)</div><div class="v">$10.4B</div><div class="s">8.4% FCF yield</div></div>
+  <div class="kpi"><div class="l">Fwd P/E (FY27)</div><div class="v">13.1×</div><div class="s">P/S 2.2× · "Cautious"</div></div>
+  <div class="kpi"><div class="l">Analyst PT</div><div class="v">$98</div><div class="s">50 analysts · median $100</div></div>
+</section>
+
+<div class="content">
+
+<!-- SECTION 1 -->
+<section class="card" id="s1">
+  <div class="card-h"><div class="badge">1</div><h2>Executive Summary &amp; Investment Thesis</h2><span class="chev">▾</span></div>
+  <div class="card-b">
+    <div class="thesis"><b>Bull thesis:</b> The market treats Uber as the taxi company that robotaxis will replace. The numbers describe something else: a two-sided network with 215M monthly users that turns 20% bookings growth into 30%+ profit growth and over $10B of <a href="#g-fcf">free cash flow</a> a year. At 13.1× 2027 consensus <a href="#g-pe">EPS</a>, 12.6× <a href="#g-ev">EV</a>/FCF and an 8.4% <a href="#g-fcfy">FCF yield</a>, the price assumes Uber's profit stream stops growing within a few years. We rate it a <b>contrarian long, conviction 7/10</b>. Our <a href="#g-pw">probability-weighted</a> value is about $71 in one year (+18%) and about $102 in three years (+68%). Conviction is capped by the Waymo split, a large debt-funded acquisition, and a Mobility supply squeeze that is pushing incentive spending up.</div>
+
+    <div class="chips">
+      <div class="chip"><div class="l">Sector</div><div class="v" style="font-size:14px">Internet · Mobility / Delivery</div></div>
+      <div class="chip"><div class="l">Q3 Gross Bookings</div><div class="v">$59.8B</div></div>
+      <div class="chip"><div class="l">Q3 Revenue</div><div class="v">$14.8B</div></div>
+      <div class="chip"><div class="l"><a href="#g-ebitda">Adj. EBITDA</a> (Q3)</div><div class="v">$2.96B</div></div>
+      <div class="chip"><div class="l">Non-GAAP EPS (Q3)</div><div class="v">$0.88</div></div>
+      <div class="chip"><div class="l">MAPCs</div><div class="v">215M</div></div>
+      <div class="chip"><div class="l"><a href="#g-netdebt">Net Debt</a></div><div class="v neg">≈ $7.6B</div></div>
+      <div class="chip"><div class="l">Fwd P/E (FY27)</div><div class="v">13.1×</div></div>
+    </div>
+
+    <h3>What happened, and why we disagree with the price</h3>
+    <p>Uber peaked at $101.99 in September 2025. Since then the stock has fallen 41% while the business kept growing. Five events did most of the damage:</p>
+    <ul>
+      <li><b>Robotaxi fear.</b> Waymo reached about 500,000 paid rides a week across 10 cities by March 2026, mostly through its own app. It ended its Phoenix deal with Uber in May, and in July said it will launch its own app in Austin and Atlanta from January 2028, ending Uber's exclusive access there. The stock fell more than 4% on that news.</li>
+      <li><b>Guidance that disappointed.</b> The stock fell 5.2% on Feb 4 and 5.3% on Aug 5, each time on guidance below hopes. Full-year 2026 consensus EPS fell from about $4.15 to about $3.30 (these are GAAP-based estimates hit by investment write-downs).</li>
+      <li><b>Capital allocation worry.</b> Uber agreed on July 16 to buy Delivery Hero for €41.50 a share ($14.8B equity value), funded partly with new debt. It also bought ezCater and Blacklane and committed about $500M each to Lucid and Nuro.</li>
+      <li><b>A Mobility supply squeeze.</b> In Q3, Mobility bookings grew 17% in <a href="#g-cc">constant currency</a>, below management's own plan, because not enough drivers were available in several international markets. The fix is more driver incentives, which costs margin.</li>
+      <li><b>Downgrades into the low.</b> On Dec 8, MoffettNathanson cut the stock to Neutral ($82 target) and Stifel started at Hold ($70). The stock hit a 20-month low.</li>
+    </ul>
+    <p>Our disagreement is about what the price implies. At $60.55, Uber's <a href="#g-ev">enterprise value</a> is about 12.6× trailing free cash flow. A company valued that way is usually expected to grow little or shrink. Uber is still guiding Q4 bookings growth of 18–22% and non-GAAP EPS growth of 34–39%. It has met or beaten the top half of its own <a href="#g-ebitda">EBITDA</a> range in each of the last eight quarters. The risk from robotaxis is real, but it plays out over years, city by city. Meanwhile Uber has deals with more than 30 AV companies and expects about 700 fully driverless vehicles on its app by year-end and over 2,000 in 2027.</p>
+
+    <div class="callout"><b class="t">The asymmetry in one line</b>Uber trades at 2.2× sales and 13× next year's earnings, cheaper than DoorDash, Instacart and Grab on earnings, while producing more free cash flow ($10.4B) than all four peers combined. If robotaxis really make Uber's network useless, the stock can fall another 25–35%. If Uber becomes the main way people book robotaxis — as it already is for Motional, Zoox, WeRide, Avride and soon Nuro/Lucid — today's price looks like a multi-year low. The CEO bought $10M at $70.96.</div>
+  </div>
+</section>
+
+<!-- SECTION 2 -->
+<section class="card" id="s2">
+  <div class="card-h"><div class="badge">2</div><h2>Microeconomic &amp; Valuation Analysis</h2><span class="chev">▾</span></div>
+  <div class="card-b">
+    <h3>Industry &amp; TAM</h3>
+    <p>Uber works in three markets: personal transport (Mobility), local commerce (Delivery: restaurants, grocery and retail) and trucking brokerage (Freight). Each is very large. Uber does not publish one <a href="#g-tam">TAM</a> figure, so we use its own bookings as the cleanest measure of how fast it is taking share. Gross bookings rose from $90.4B in 2021 to $193.5B in 2025, a 21% <a href="#g-cagr">CAGR</a>. They are on track for about $236B in 2026 (actual Q1–Q3 plus the Q4 guidance midpoint).</p>
+    <ul>
+      <li><b>Mobility:</b> Uber's ride bookings are about $115B a year. That is still a small share of what people spend on car ownership, taxis and public transit. Robotaxis could grow this market if cheaper rides replace car ownership, or shrink Uber's share if AV owners sell rides through their own apps.</li>
+      <li><b>Delivery:</b> Uber's delivery bookings are about $110B a year and growing 23%. Delivery Hero adds about $42B of bookings in 50 markets. The combined business had pro-forma bookings of $236B in 2025, making it the largest food-delivery group outside China.</li>
+      <li><b>Consolidation:</b> In October 2026 DoorDash agreed to buy Instacart for about $17B, after buying Deliveroo in 2025. Uber is buying Delivery Hero. The market is shrinking to a few large players, which usually supports pricing.</li>
+    </ul>
+    <div class="chart-grid">
+      <div class="chart-box" data-chart="gbAnnual" data-title="Annual gross bookings and revenue ($B), FY21–FY26E"><div class="ct">Gross Bookings &amp; Revenue ($B) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Uber 10-Ks; FY26E = Q1–Q3 actual + Q4 guide midpoint (bookings) / consensus (revenue).</div></div>
+      <div class="chart-box" data-chart="mcap" data-title="Market cap vs peers ($B, Dec 10, 2026)"><div class="ct">Market Cap vs Peers ($B) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Tradier prices × stockanalysis share counts; approximate. Log scale.</div></div>
+    </div>
+
+    <h3>Valuation: P/S scale &amp; multiples</h3>
+    <p>On trailing revenue of $56.5B, Uber trades at <b>2.2× <a href="#g-ps">P/S</a></b>. That sits in the <b>"Cautious" (&lt;4×)</b> band of our <a href="#g-psscale">P/S scale</a>, close to the "Pessimistic" line at 2×. Sales understate Uber's scale, though, because a business model change (Uber treating some markets as agent rather than principal) has cut reported revenue growth by about 8 points a quarter in 2026. Bookings grew 20% in Q3 while revenue grew 10%.</p>
+    <ul>
+      <li><b>Earnings:</b> 35.8× trailing GAAP P/E (GAAP EPS of $1.69 is held down by $3.6B of write-downs on stakes in Didi, Grab and others over four quarters). On non-GAAP EPS it is 19.4× trailing, 17.9× our 2026 estimate of $3.38 and <b>13.1× 2027 consensus of $4.61</b>.</li>
+      <li><b>Cash flow:</b> 12.6× EV/FCF and an 8.4% FCF yield. After subtracting about $2.1B of yearly <a href="#g-sbc">stock-based pay</a>, the yield is still about 6.7%.</li>
+      <li><b><a href="#g-evebitda">EV/EBITDA</a>:</b> 12.2× trailing adjusted EBITDA of $10.75B.</li>
+    </ul>
+    <p>Put simply: cheap on earnings, very cheap on cash, and cheap even after paying for stock-based pay.</p>
+    <div class="chart-grid">
+      <div class="chart-box" data-chart="price" data-title="UBER monthly close, Dec 2024 – Dec 2026 ($)"><div class="ct">Monthly Close ($) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Source: Tradier monthly bars. Dec '26 = Dec 10 close.</div></div>
+      <div class="chart-box" data-chart="pe" data-title="P/E on different earnings bases at $60.55"><div class="ct">P/E by Earnings Basis (×) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">FY26E = Q1–Q3 actual + Q4 guide midpoint; FY27/FY28 = consensus (Yahoo, arincen).</div></div>
+    </div>
+
+    <h3>Ownership, insiders &amp; short interest</h3>
+    <ul>
+      <li><b>Ownership:</b> institutions own about 83–85% of shares; insiders about 0.2%. BlackRock (146M shares, 7.2%), Vanguard (133M, 6.5%) and Capital Research (131M) are the largest holders as of Jun 30, 2026.</li>
+      <li><b>Insider buying (strong signal):</b>
+        <ul>
+          <li>CEO Dara Khosrowshahi bought <b>141,000 shares for $10.0M at $70.96</b> on Sep 10, 2026. It was an open-market purchase, not an award. He now holds about 1.37M shares.</li>
+          <li>Andrew Macdonald (President &amp; COO) bought 70,000 shares for $5.3M at $75.83 on Sep 4, 2026.</li>
+          <li>Both bought about 15–20% above today's price.</li>
+        </ul></li>
+      <li><b>Insider selling (small):</b> Jill Hazelbaker sold 28,170 shares ($2.0M, $71.31) on Sep 11, and CLO Tony West sold 35,800 shares ($2.5M, $69.34) on Nov 12. Over 13 months insiders bought $16.9M and sold $7.0M. That reverses 2025, when Khosrowshahi and West sold about $45M near $100 under <a href="#g-10b5">10b5-1</a> plans.</li>
+      <li><b><a href="#g-short">Short interest</a>:</b> about 2.3% of float. The bear case is being expressed by selling, not by heavy shorting.</li>
+    </ul>
+    <div class="chart-grid">
+      <div class="chart-box" data-chart="insider" data-title="Insider open-market trades, last 6 months ($M; + buy / − sell)"><div class="ct">Insider Trades, Last 6 Mo ($M) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Source: SEC Form 4 via Earnings Whispers / Chartrow.</div></div>
+      <div class="chart-box" data-chart="analyst" data-title="Analyst price targets vs current price ($)"><div class="ct">Analyst Targets vs Price ($) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Sources: stockanalysis, Quiver, MarketScreener, Unusual Whales (Nov–Dec 2026).</div></div>
+    </div>
+
+    <h3>Analyst growth estimates</h3>
+    <p>The average price target is about <b>$98</b> (50 analysts; median $100; range $70–$150). Most ratings are still Buy, but the direction has turned. MoffettNathanson cut its target from $109 to $97 in November, then to $82 with a downgrade on Dec 8. Stifel started at $70. On the other side, Arete upgraded to Buy at $125 on Dec 3 and Citi sits at $105.</p>
+    <ul>
+      <li><b>Revenue:</b> consensus is about $57.9B for 2026 and $66.8B for 2027 (+15%). The 3-year revenue growth forecast is about 14% a year.</li>
+      <li><b>EPS:</b> consensus is $4.61 for 2027 and $5.59 for 2028, a long-term growth rate of about 31%.</li>
+    </ul>
+    <p>We think the Street's 2027 EPS is roughly right but its price targets are slow to adjust. Our base case uses $4.35, about 6% below consensus, to allow for higher driver incentives and Delivery Hero interest costs.</p>
+  </div>
+</section>
+
+<!-- SECTION 3 -->
+<section class="card" id="s3">
+  <div class="card-h"><div class="badge">3</div><h2>Qualitative Analysis — Moat, Management &amp; Culture</h2><span class="chev">▾</span></div>
+  <div class="card-b">
+    <h3>The moat, thought through from first principles</h3>
+    <p>Uber's advantage is not its app or its brand. It is <a href="#g-liquidity">liquidity</a>: in most cities, more riders open Uber than any other app, so more drivers work on Uber, so waits are shorter and drivers spend less time empty, so prices can be lower, which brings more riders. Each loop makes the next one cheaper to run. Three things reinforce it:</p>
+    <ul>
+      <li><b>Cross-selling.</b> The same 215M monthly users ride, order food and shop. Uber One, the membership program, has about 55M members who drive more than half of Mobility and Delivery bookings. A member who uses both is much harder for a single-product rival to steal.</li>
+      <li><b>Demand that AV companies need.</b> A robotaxi costs a lot to build and only earns money while it carries someone. An AV company needs riders from day one to keep its cars busy. Uber offers that on day one in 70+ countries. That is why Motional, Zoox, WeRide, Pony.ai, Baidu, Avride, May Mobility and Nuro/Lucid all chose to launch on Uber.</li>
+      <li><b>Operating know-how.</b> Pricing, insurance, local rules, fraud control, airports, payments in 70 countries. All of this is slow and costly to copy.</li>
+    </ul>
+    <div class="callout note"><b class="t">Where the moat is weakest</b>The moat depends on drivers being the hard-to-get input. If one company owns its cars and has enough riders on its own app, it no longer needs Uber's driver network. Waymo is that company in the US: it now runs most of its rides through its own app and is leaving Uber in Austin and Atlanta in 2028. Tesla could become a second one. In those cities Uber's moat shrinks to "the app people already have open." That is still worth something, but it is worth less.</div>
+
+    <h3>Management &amp; board</h3>
+    <ul>
+      <li><b>Founder-led?</b> No. Co-founder Travis Kalanick was pushed out in 2017. CEO <b>Dara Khosrowshahi</b> (former Expedia CEO) has run Uber since August 2017. He took a company losing billions, with a damaged culture, and made it profitable, generating $10B of FCF and an investment-grade balance sheet.</li>
+      <li><b>CFO:</b> <b>Balaji Krishnamurthy</b> became CFO in early 2026, replacing Prashanth Mahendra-Rajah. He is a long-time Uber strategy leader. So far his guidance has been accurate: every 2026 quarter landed at or above the top half of his range.</li>
+      <li><b>Track record:</b> the February 2024 three-year plan promised bookings growth in the mid-to-high teens and adjusted EBITDA growth in the high 30s to 40% a year. Through 2026 both targets were met: bookings grew about 20% and EBITDA about 35%.</li>
+    </ul>
+
+    <h3>Capital allocation: the main concern</h3>
+    <ul>
+      <li><b>2024–2025:</b> the focus was buybacks. Uber repurchased $4.6B of stock in the first nine months of 2025 alone.</li>
+      <li><b>2026:</b> the focus is deals.
+        <ul>
+          <li>Delivery Hero ($14.8B equity value, closing H2 2027, funded with cash and a €14.2B bridge loan).</li>
+          <li>ezCater, Blacklane and other acquisitions ($1.56B cash so far this year).</li>
+          <li>About $1.64B of <a href="#g-trs">total return swaps</a> on Delivery Hero stock.</li>
+          <li>About $500M each committed to Lucid and Nuro, plus stakes in WeRide, Pony.ai and other AV companies.</li>
+        </ul></li>
+      <li><b>Buybacks have slowed:</b> $3.0B in Q1'26, $0.52B in Q2 and $0.75B in Q3.</li>
+    </ul>
+    <p>We think the Delivery Hero price is reasonable for doubling the number of markets where Uber offers both rides and delivery (from 34 to 58). But it shifts Uber from returning cash to building an empire, and investors usually charge a discount for that until the deal proves itself.</p>
+
+    <h3>Culture &amp; organization</h3>
+    <ul>
+      <li><b>Customer focus:</b> Uber ships a large number of product changes each year (shown at its annual GO-GET event). Recent examples are hotel booking with Expedia, group rides, teen accounts, senior accounts and in-app ads. That shows a habit of testing and shipping quickly.</li>
+      <li><b>Willingness to fail:</b> Uber sold its self-driving unit (ATG) in 2020, then came back as a partner rather than a builder. It walked away from Instacart rather than overpay. Both show discipline about admitting what is not working.</li>
+      <li><b>Ethics:</b> the 2017 scandals are now nearly a decade old. Khosrowshahi's rule, "we do the right thing, period," is credible. But legal and regulatory reserves are still large: $484M was set aside in Q3'26 alone.</li>
+      <li><b>Structure:</b> country and city teams run local operations, with a shared global technology platform. That mix of local control and central tech is a big part of why Uber works in 70 countries while most rivals stay regional.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECTION 4 -->
+<section class="card" id="s4">
+  <div class="card-h"><div class="badge">4</div><h2>Quantitative Analysis — Financial Deep Dive</h2><span class="chev">▾</span></div>
+  <div class="card-b">
+    <h3>How Uber makes money, in plain terms</h3>
+    <ul>
+      <li><b>Mobility (51% of Q3 revenue):</b> Uber keeps a share of each ride fare, its <a href="#g-take">take rate</a>, plus fees and ads. Q3 bookings were $29.5B (+17% cc). Revenue fell 2% only because of the business model change. Segment profit was $2.36B (+27%).</li>
+      <li><b>Delivery (37%):</b> Uber keeps commissions from restaurants and stores, fees from customers and ad payments from merchants. Q3 bookings were $28.5B (+23% cc), revenue $5.49B (+23%) and segment profit $1.06B (+30%).</li>
+      <li><b>Freight (12%):</b> trucking brokerage. Uber books the whole load, so revenue roughly equals bookings ($1.76B, +34%). It still loses money (−$33M).</li>
+      <li><b>Advertising:</b> sits inside Mobility and Delivery. It passed a $1.5B yearly run-rate in 2025 and is nearly all profit.</li>
+    </ul>
+    <div class="chart-grid">
+      <div class="chart-box" data-chart="gbQ" data-title="Quarterly gross bookings ($B) and reported YoY growth (%)"><div class="ct">Quarterly Gross Bookings &amp; Growth <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Uber 8-K earnings releases. Reported (not constant-currency) growth.</div></div>
+      <div class="chart-box" data-chart="seg" data-title="Q3 2026 gross bookings by segment ($B)"><div class="ct">Q3'26 Bookings by Segment ($B) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Uber Q3'26 8-K.</div></div>
+    </div>
+
+    <h3>Revenue growth &amp; CAGR</h3>
+    <p>Revenue grew from $3.8B in 2016 to $52.0B in 2025, a 9-year <a href="#g-cagr">CAGR</a> of about 34%. The 5-year CAGR (2020–2025) is about 36%, helped by the post-COVID rebound. That compares with DoorDash's 3-year revenue CAGR of about 28% and the 10–15% typical of large consumer internet companies.</p>
+    <p>Quarterly revenue growth has slowed to 10–14% in 2026, but almost all of the slowdown is accounting. The business model change subtracted 8–9 points each quarter, so underlying revenue growth is close to the 20% bookings growth. When this change laps in 2027, reported revenue growth should jump back toward the high teens, mechanically.</p>
+    <div class="chart-grid">
+      <div class="chart-box" data-chart="revAnnual" data-title="Annual revenue ($B), FY16–FY25"><div class="ct">Annual Revenue ($B) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Uber S-1 and 10-Ks.</div></div>
+      <div class="chart-box" data-chart="revQ" data-title="Quarterly revenue ($B) and segment profit ($B)"><div class="ct">Revenue vs Segment Profit ($B) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Mobility + Delivery segment operating income; Uber 8-Ks.</div></div>
+    </div>
+
+    <h3>Free cash flow: level, margin, growth</h3>
+    <p>Uber's <a href="#g-fcf">free cash flow</a> has been $2.2–2.8B in each of the last eight quarters. Trailing-twelve-month FCF reached a record <b>$10.4B</b>, up from $8.7B a year earlier (+20%). <a href="#g-fcfm">FCF margin</a> is 18.4% of revenue, or 4.4% of bookings. Capital spending is tiny ($104M in Q3) because Uber does not own cars or kitchens. Almost all operating cash flow ($2.64B in Q3) becomes free cash flow.</p>
+    <ul>
+      <li><b>FCF per share:</b> TTM FCF per diluted share rose from $4.08 (Q3'25) to $5.09 (Q3'26), up about 25%. That is faster than FCF itself because the diluted share count fell 3.5%, from 2,124M to 2,050M.</li>
+      <li><b>Dilution check:</b> <a href="#g-sbc">stock-based pay</a> is about $2.1–2.2B a year (3.8% of revenue), well below most tech peers. Buybacks have more than offset it, so the share count is falling, not rising. That trend could pause while Delivery Hero is being funded.</li>
+    </ul>
+    <div class="chart-grid">
+      <div class="chart-box" data-chart="cf" data-title="Operating cash flow and free cash flow by quarter ($B)"><div class="ct">Operating CF vs Free CF ($B) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Uber 8-Ks; Q1'26 derived from 9-month totals.</div></div>
+      <div class="chart-box" data-chart="buyback" data-title="Share repurchases ($B) and diluted share count (M)"><div class="ct">Buybacks &amp; Diluted Shares <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Uber 8-K cash flow statements. Q4'25 split not disclosed in releases used.</div></div>
+    </div>
+
+    <h3>Margins, operating leverage &amp; cost scaling</h3>
+    <p><a href="#g-ebitda">Adjusted EBITDA</a> as a share of bookings rose from 4.2% (Q4'24) to a record 5.0% (Q3'26). Non-GAAP operating income reached 3.9% of bookings. This is <a href="#g-oplev">operating leverage</a>: in Q3, bookings grew 20%, corporate overhead and platform R&amp;D grew 13%, and segment profit grew 27–30%. GAAP operating income rose 30% to $1.45B.</p>
+    <p>GAAP net margin is only 6.1% because Uber marks its stakes in Didi, Grab, Aurora, Lucid and others to market each quarter. Those losses were $1.6B in Q4'25, $1.5B in Q1'26 and $0.5B in Q3'26 (Q2 had a $1.6B gain). Non-GAAP net income of about $6.5B over twelve months equals about 11.4% of revenue, which is the better guide to underlying profit.</p>
+    <p><b>What drives margin expansion:</b></p>
+    <ul>
+      <li>Fixed costs (tech, corporate overhead) are spread over more trips.</li>
+      <li>Ads earn nearly 100% margin.</li>
+      <li>Uber One reduces marketing spend per order.</li>
+      <li>Delivery is getting denser: more orders per courier hour.</li>
+    </ul>
+    <p><b>What pushes margin back down:</b> driver incentives (now rising in Q4), new-market investment and AV fleet costs.</p>
+    <div class="chart-grid">
+      <div class="chart-box" data-chart="margin" data-title="Margins: Adj. EBITDA % and Non-GAAP op. income % of bookings; FCF % of revenue"><div class="ct">Margin Trends (%) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Uber 8-Ks. EBITDA &amp; op. income as % of gross bookings.</div></div>
+      <div class="chart-box" data-chart="segop" data-title="Segment operating income: 2025 vs 2026 by quarter ($B)"><div class="ct">Segment Profit, '25 vs '26 ($B) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Uber 8-Ks, Q1–Q3.</div></div>
+    </div>
+
+    <h3>The flywheel, in numbers</h3>
+    <p>More users (MAPCs +14%) × slightly more trips each (+2%) = more trips (+16%). More trips means drivers and couriers stay busier, which lowers the cost per trip, which supports lower prices and more users. Meanwhile Uber's fixed costs grow slower than trips, so profit grows faster. Q3 showed the loop slipping in one place: international Mobility demand grew faster than driver supply. That is a good problem compared with too little demand, but it costs money to fix.</p>
+
+    <h3>Balance sheet: cash vs debt, working capital</h3>
+    <ul>
+      <li><b>Cash:</b> unrestricted cash and short-term investments of $10.1B (Sep 30, 2026). Uber also holds $8.8B of restricted investments for insurance, which are not available for general use.</li>
+      <li><b>Debt:</b> long-term debt is $15.7B, up from $10.5B at the end of 2025, after $9.1B raised and $4.0B repaid this year. Total debt is about $17.7B, so <a href="#g-netdebt">net debt</a> is about $7.6B, or 0.7× EBITDA.</li>
+      <li><b>Delivery Hero:</b> Uber will fund the €41.50-a-share offer with cash plus new debt (bridge facility of €14.2B). We estimate net debt rises to $18–20B after closing, about 1.4× pro-forma EBITDA. That is manageable but no longer a fortress.</li>
+      <li><b><a href="#g-current">Current ratio</a>:</b> 1.23× ($17.9B ÷ $14.5B). That is normal for a marketplace that collects money from riders before it pays drivers.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECTION 5 -->
+<section class="card" id="s5">
+  <div class="card-h"><div class="badge">5</div><h2>Earnings Tracker — Management Credibility</h2><span class="chev">▾</span></div>
+  <div class="card-b">
+    <p>Uber gives quarterly guidance for gross bookings and adjusted EBITDA, and since Q1 2026 also for non-GAAP EPS. The table scores each of the last eight quarters with our <a href="#g-cred">credibility score</a>.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>Quarter / Report Date</th><th>Specific Guidance</th><th>Actual Result</th><th>Credibility</th></tr>
+      <tr><td>Q4'24 · Feb 5, 2025</td><td>Bookings $44.0–45.5B; Adj. EBITDA $1.78–1.88B</td><td class="num">GB $44.2B · EBITDA $1.84B</td><td><span class="score-pill mid">7</span> Inside range, lower half on bookings (FX)</td></tr>
+      <tr><td>Q1'25 · May 7, 2025</td><td>Bookings $42.0–43.5B; EBITDA $1.79–1.89B</td><td class="num">GB $42.8B · EBITDA $1.87B</td><td><span class="score-pill">8</span> EBITDA near top</td></tr>
+      <tr><td>Q2'25 · Aug 6, 2025</td><td>Bookings $45.75–47.25B; EBITDA $2.02–2.12B</td><td class="num">GB $46.8B · EBITDA $2.12B</td><td><span class="score-pill">8</span> EBITDA at top</td></tr>
+      <tr><td>Q3'25 · Nov 4, 2025</td><td>Bookings $48.25–49.75B; EBITDA $2.19–2.29B</td><td class="num">GB $49.7B · EBITDA $2.26B</td><td><span class="score-pill">8</span> Bookings at top</td></tr>
+      <tr><td>Q4'25 · Feb 4, 2026</td><td>Bookings $52.25–53.75B; EBITDA $2.41–2.51B</td><td class="num">GB $54.1B · EBITDA $2.49B · EPS $0.71 vs $0.79 est.</td><td><span class="score-pill mid">7</span> Bookings beat top; EPS missed Street; soft Q1 guide (−5.2%)</td></tr>
+      <tr><td>Q1'26 · May 6, 2026</td><td>Bookings $52.0–53.5B; EBITDA $2.37–2.47B; EPS $0.65–0.72</td><td class="num">GB $53.7B · EBITDA $2.48B · EPS $0.72</td><td><span class="score-pill">9</span> All three at or above top (+8% day)</td></tr>
+      <tr><td>Q2'26 · Aug 5, 2026</td><td>Bookings +18–22% cc; EBITDA $2.70–2.80B; EPS $0.78–0.82</td><td class="num">GB +22% cc · EBITDA $2.82B · EPS $0.81</td><td><span class="score-pill">8</span> Beat; Q3 guide light (−5.3%)</td></tr>
+      <tr><td>Q3'26 · Nov 4, 2026</td><td>Bookings $58.25–60.25B; EBITDA $2.86–2.96B; EPS $0.84–0.88</td><td class="num">GB $59.8B · EBITDA $2.96B · EPS $0.88</td><td><span class="score-pill mid">7</span> Top of range, but Mobility below internal plan</td></tr>
+      <tr class="hl"><td>Q4'26 · Feb 3, 2027</td><td>Bookings $63.25–65.25B (+18–22% cc); EBITDA $3.13–3.23B; EPS $0.95–0.99</td><td class="num">Pending</td><td>Average score: <b>7.75 / 10</b></td></tr>
+    </table></div>
+    <p>Uber does what it says on the numbers it guides. The credibility gap is elsewhere: in what it does <i>not</i> guide. That includes GAAP earnings swings from investment write-downs, the size and timing of acquisitions, and the AV timeline (the Nuro/Lucid launch slipped from 2026 to Q1 2027). The stock has fallen after three of the last four reports even though results landed in or above range. Investors are reacting to the next quarter's guidance and to AV news, not to misses.</p>
+    <div class="chart-grid">
+      <div class="chart-box" data-chart="beat" data-title="Adjusted EBITDA: guidance high end vs actual ($B)"><div class="ct">Adj. EBITDA: Guide-High vs Actual ($B) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Uber 8-K outlooks and results. Q4'26 = guidance high end.</div></div>
+      <div class="chart-box" data-chart="events" data-title="Stock reaction to key 2026 events (1-day %)"><div class="ct">Stock Moves on Key 2026 Events (%) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Barchart, Yahoo, Trefis, TheNextWeb, Unusual Whales.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6 -->
+<section class="card" id="s6">
+  <div class="card-h"><div class="badge">6</div><h2>Bull / Bear / Base Case Scenarios</h2><span class="chev">▾</span></div>
+  <div class="card-b">
+    <p>Each target is non-GAAP EPS × a P/E multiple. We use EPS because buybacks, acquisitions and interest costs all flow through it. The <a href="#g-pw">probability-weighted</a> value is the sum of each target times its probability.</p>
+
+    <div class="horizon">1-Year (Dec 2027) <span class="w">PW ≈ $71.25 · +18%</span></div>
+    <div class="scen-grid">
+      <div class="scen bull"><div class="hd"><span class="nm">Bull</span><span class="prob">25%</span></div><div class="pt">$92</div><div class="ud">+52% · 20× FY27 EPS $4.61</div><ul><li>Driver supply fixed by Q1; Mobility back to 20% growth</li><li>Nuro/Lucid launch on time; 2,000+ AVs on app</li><li>New 3-year plan reaffirms 30%+ EPS growth</li></ul></div>
+      <div class="scen base"><div class="hd"><span class="nm">Base</span><span class="prob">50%</span></div><div class="pt">$74</div><div class="ud">+22% · 17× FY27 EPS $4.35</div><ul><li>Bookings +17–19%; incentives trim EBITDA margin growth</li><li>Delivery Hero regulatory review ongoing</li><li>Multiple recovers partly toward 5-year average</li></ul></div>
+      <div class="scen bear"><div class="hd"><span class="nm">Bear</span><span class="prob">25%</span></div><div class="pt">$45</div><div class="ud">−26% · 12× FY27 EPS $3.75</div><ul><li>Waymo/Tesla take US share faster than expected</li><li>Price war in delivery after DASH–Instacart</li><li>Recession or fuel spike cuts trips</li></ul></div>
+    </div>
+
+    <div class="horizon">3-Year (Dec 2029) <span class="w">PW ≈ $102 · +68%</span></div>
+    <div class="scen-grid">
+      <div class="scen bull"><div class="hd"><span class="nm">Bull</span><span class="prob">25%</span></div><div class="pt">$150</div><div class="ud">+148% · 22× FY29E EPS $6.80</div><ul><li>Uber is the main booking app for most non-Waymo AV fleets</li><li>Delivery Hero adds 8–10% to EPS by 2029</li><li>Ads above $4B a year</li></ul></div>
+      <div class="scen base"><div class="hd"><span class="nm">Base</span><span class="prob">50%</span></div><div class="pt">$105</div><div class="ud">+73% · 17× FY29E EPS $6.20</div><ul><li>Bookings +15% a year; EBITDA ≈5.5–6% of bookings</li><li>Waymo competes directly in 5–8 US cities</li><li>Buybacks restart after deal close</li></ul></div>
+      <div class="scen bear"><div class="hd"><span class="nm">Bear</span><span class="prob">25%</span></div><div class="pt">$48</div><div class="ud">−21% · 12× FY29E EPS $4.00</div><ul><li>Take rate falls as AV owners demand larger cut</li><li>EU worker rules raise driver costs</li><li>Delivery Hero write-down</li></ul></div>
+    </div>
+
+    <div class="horizon">5-Year (Dec 2031) <span class="w">PW ≈ $130 · +115%</span></div>
+    <div class="scen-grid">
+      <div class="scen bull"><div class="hd"><span class="nm">Bull</span><span class="prob">25%</span></div><div class="pt">$230</div><div class="ud">+280% · 22× FY31E EPS $10.50</div><ul><li>AV rides grow the market; Uber keeps a profitable network fee</li><li>Uber One above 100M members</li><li>Share count down 10%+</li></ul></div>
+      <div class="scen base"><div class="hd"><span class="nm">Base</span><span class="prob">45%</span></div><div class="pt">$135</div><div class="ud">+123% · 16× FY31E EPS $8.40</div><ul><li>Mixed human/AV network; Uber's share of US rides drifts lower</li><li>Delivery and international carry growth</li><li>Low-teens EPS growth after 2029</li></ul></div>
+      <div class="scen bear"><div class="hd"><span class="nm">Bear</span><span class="prob">30%</span></div><div class="pt">$40</div><div class="ud">−34% · 10× FY31E EPS $4.00</div><ul><li>Vertically integrated AV networks win top US cities</li><li>Uber becomes a lower-margin aggregator</li><li>Earnings flat from 2027</li></ul></div>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-box" data-chart="scen" data-title="Scenario price targets by horizon ($)"><div class="ct">Scenario Targets by Horizon ($) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">FTA estimates.</div></div>
+      <div class="chart-box" data-chart="pw" data-title="Probability-weighted value vs price and Street target ($)"><div class="ct">PW Value vs Price &amp; Street ($) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">FTA estimates; Street = average target.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7 -->
+<section class="card" id="s7">
+  <div class="card-h"><div class="badge">7</div><h2>Risks &amp; Anti-Thesis (Steelman the Bear Case)</h2><span class="chev">▾</span></div>
+  <div class="card-b">
+    <p>If we were short Uber, these are the five arguments we would make.</p>
+    <div class="risk"><h4>1. Robotaxi owners do not need a middleman</h4><div class="tags"><span class="tag">Probability: 35% (5-yr)</span><span class="tag">Impact: Very High</span><span class="tag y">Priced in: Partly</span></div><p>The best AV operator, Waymo, is choosing to go it alone. It left Phoenix, is leaving Austin and Atlanta from January 2028, and runs about 500,000 weekly rides through its own app. Tesla also plans to sell rides through its own app. If the two strongest AV companies keep the customer relationship, Uber is left with weaker partners and the drivers who remain. In a fully driverless city, the cost of switching apps is close to zero for riders, and AV owners will push for a bigger share of each fare. Today's 13× P/E already prices some of this in, but a 10× multiple on flat earnings (our 5-year bear) is possible.</p></div>
+    <div class="risk"><h4>2. The driver shortage is a margin problem, not a blip</h4><div class="tags"><span class="tag">Probability: 50% (12-mo)</span><span class="tag">Impact: Medium</span><span class="tag g">Priced in: Mostly</span></div><p>Mobility bookings slowed from 20% to 17% cc in Q3 because demand outran driver supply in several international markets, from Brazil outward. Higher fuel costs make driving less attractive. Uber is moving incentive money from riders to drivers in Q4, which lowers the take rate and may raise rider prices. MoffettNathanson's downgrade rests on exactly this. If it persists through mid-2027, EPS estimates fall 5–10%.</p></div>
+    <div class="risk"><h4>3. From buybacks to empire building</h4><div class="tags"><span class="tag">Probability: 40%</span><span class="tag">Impact: Medium</span><span class="tag y">Priced in: Partly</span></div><p>Uber is spending about $15B on Delivery Hero, partly with new debt. It has also spent $1.6B on other acquisitions, $1.6B on swaps and about $1B on Lucid and Nuro this year, while buybacks fell to $0.75B in Q3. Delivery Hero brings lower-margin markets, divestiture complexity, and regulatory review across many countries, with closing not expected until H2 2027. Large cross-border food-delivery deals have a mixed record (Just Eat–Grubhub ended in a large write-down). Net debt could reach about 1.4× EBITDA.</p></div>
+    <div class="risk"><h4>4. Regulation and worker classification</h4><div class="tags"><span class="tag">Probability: 30%</span><span class="tag">Impact: Medium–High</span><span class="tag">Priced in: Little</span></div><p>EU member states had until Dec 2, 2026 to put the Platform Work Directive into national law. It presumes gig workers are employees unless the platform proves otherwise. Barcelona and other cities are trying to cut ride-hail licenses. US states keep testing minimum-pay rules. Uber set aside $484M for legal, tax and regulatory reserves in Q3 alone. A broad reclassification in a major market could add hundreds of millions in costs a year.</p></div>
+    <div class="risk"><h4>5. DoorDash is winning delivery</h4><div class="tags"><span class="tag">Probability: 40%</span><span class="tag">Impact: Medium</span><span class="tag y">Priced in: Partly</span></div><p>DoorDash grew revenue 34% in Q3 (23% without Deliveroo) and orders 28%. Uber's delivery bookings grew 23%. With Instacart, DoorDash will lead US grocery as well as restaurants. Uber's answer, the Amazon Prime partnership, adds orders but probably at a lower margin (Amazon controls the customer and likely takes a fee). A price war in US delivery would hit Uber's fastest-growing profit stream.</p></div>
+    <div class="callout note"><b class="t">Our response to the bear</b>Risk 1 is the one that matters for the 5-year case. We think it is overpriced in the near term for three reasons. First, AV fleets are still tiny compared with Uber's 15 billion annual trips. Second, every AV company except Waymo and Tesla has chosen Uber. Third, Uber's FCF lets it buy fleet capacity (the Lucid/Nuro model) rather than depend only on partners. Risks 2–5 mostly affect the next 12–18 months and are already the reason the stock trades at 13× earnings.</div>
+  </div>
+</section>
+
+<!-- SECTION 8 -->
+<section class="card" id="s8">
+  <div class="card-h"><div class="badge">8</div><h2>Catalyst Timeline</h2><span class="chev">▾</span></div>
+  <div class="card-b">
+    <div class="timeline">
+      <div class="tl"><div class="d">Dec 2026</div><div class="e">~700 fully driverless vehicles on Uber by year-end</div><div class="x">Management target from Q3 call. Motional went fully driverless on Uber in Las Vegas on Dec 2; Zoox joined in mid-November.</div></div>
+      <div class="tl"><div class="d">Dec 2, 2026 →</div><div class="e">EU Platform Work Directive deadline passes</div><div class="x">Watch which member states adopt strict employment presumptions in early 2027.</div></div>
+      <div class="tl"><div class="d">Jan 2027</div><div class="e">CES and holiday-season trip data</div><div class="x">AV partner announcements (Nvidia, Lucid, Nuro) and third-party data on Uber Eats orders from the Amazon Prime partnership.</div></div>
+      <div class="tl"><div class="d">Q1 2027</div><div class="e">Nuro/Lucid premium robotaxi commercial launch, SF Bay Area</div><div class="x">Driverless testing began Nov 24, 2026. This is Uber's own-fleet AV test: an on-time launch would weaken the "Uber can't do AV without Waymo" argument.</div></div>
+      <div class="tl"><div class="d">Feb 3, 2027</div><div class="e">Q4 2026 earnings (pre-market)</div><div class="x">Guide: bookings $63.25–65.25B, EPS $0.95–0.99. The 2024 three-year plan ends with 2026, so a new multi-year outlook is likely. Watch Mobility supply and Q1 incentive spending.</div></div>
+      <div class="tl"><div class="d">H1 2027</div><div class="e">Delivery Hero offer acceptance and merger reviews</div><div class="x">Needs 50% + 1 share acceptance plus EU and other antitrust clearances. Any forced divestitures change the math.</div></div>
+      <div class="tl"><div class="d">May 2027</div><div class="e">Q1 2027 earnings</div><div class="x">Likely the first quarter where the 2026 business model change starts to lap, so reported revenue growth should move back toward bookings growth.</div></div>
+      <div class="tl"><div class="d">2027</div><div class="e">2,000+ driverless vehicles on Uber; Tesla Cybercab scale-up</div><div class="x">Management target. Tesla's own-app robotaxi expansion is the main competing data point.</div></div>
+      <div class="tl"><div class="d">H2 2027</div><div class="e">Delivery Hero expected to close</div><div class="x">Raises debt; buybacks likely restart after close.</div></div>
+      <div class="tl"><div class="d">Jan – May 2028</div><div class="e">Waymo exclusivity ends in Austin &amp; Atlanta</div><div class="x">Waymo's own app launches January 2028; the Uber contract runs to May 2028. Uber is then free to bring other AVs to those cities.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 9 -->
+<section class="card" id="s9">
+  <div class="card-h"><div class="badge">9</div><h2>Comparable Company Analysis</h2><span class="chev">▾</span></div>
+  <div class="card-b">
+    <div class="tbl-wrap"><table>
+      <tr><th>Company</th><th>Mkt Cap</th><th>Revenue TTM</th><th>Rev. Growth YoY</th><th>P/E (TTM / Fwd)</th><th>P/S</th><th>FCF Margin</th><th>Net Margin</th><th>EV/EBITDA</th></tr>
+      <tr class="hl"><td><b>UBER</b></td><td class="num">$123.5B</td><td class="num">$56.5B</td><td class="num">+10% <span style="color:var(--muted)">(GB +20%)</span></td><td class="num">35.8× / 13.1×</td><td class="num">2.2×</td><td class="num pos">18.4%</td><td class="num">6.1%</td><td class="num">12.2× (adj)</td></tr>
+      <tr><td>DoorDash (DASH)</td><td class="num">≈$71.5B</td><td class="num">$17.1B</td><td class="num pos">+34% (23% organic)</td><td class="num">≈68× / ≈24×</td><td class="num">≈4.2×</td><td class="num pos">15.8%</td><td class="num">6.2%</td><td class="num">≈40×</td></tr>
+      <tr><td>Instacart (CART)*</td><td class="num">≈$14.4B</td><td class="num">$4.0B</td><td class="num">+17%</td><td class="num">≈34× / ≈24×</td><td class="num">≈3.6×</td><td class="num pos">29.5%</td><td class="num">12.1%</td><td class="num">≈21×</td></tr>
+      <tr><td>Grab (GRAB)</td><td class="num">≈$11.0B</td><td class="num">$4.0B</td><td class="num pos">+27%</td><td class="num">≈28× / ≈20×</td><td class="num">≈2.8×</td><td class="num">0.6%</td><td class="num">14.8%</td><td class="num">≈17×</td></tr>
+      <tr><td>Lyft (LYFT)</td><td class="num">≈$6.2B</td><td class="num">$6.9B</td><td class="num">+8%</td><td class="num">n/m† / 7.8×</td><td class="num">0.9×</td><td class="num pos">16.3%</td><td class="num">n/m†</td><td class="num">n/m</td></tr>
+    </table></div>
+    <p style="font-size:12.5px;color:var(--muted)">Market caps are approximate at the Dec 10, 2026 close (Tradier price × latest share count). Other figures from stockanalysis.com and Q3'26 releases. *Instacart is being acquired by DoorDash. †Lyft's TTM net income includes a large one-off tax benefit. UBER EV/EBITDA uses adjusted EBITDA.</p>
+    <h3>Relative valuation</h3>
+    <ul>
+      <li><b>Cheapest on earnings among growing peers.</b> Uber's 13.1× forward P/E is about half of DoorDash, Instacart and Grab (20–24×). Only Lyft is cheaper (7.8×), and Lyft is a US-only, rides-only business growing 8%.</li>
+      <li><b>The best cash generator.</b> Uber's $10.4B of FCF is about twice the other four combined (≈$5.0B). Its FCF margin (18.4%) beats DoorDash's (15.8%) at more than 3× the revenue.</li>
+      <li><b>The slowest reported growth, for accounting reasons.</b> Uber's 10% revenue growth looks weak next to DoorDash (34%) and Grab (27%). Bookings growth of 20% is the fairer comparison, and on that basis Uber grows nearly as fast as DoorDash organically.</li>
+      <li><b>Why the discount?</b> One reason only: Uber is the one most exposed to robotaxis because 51% of its revenue is rides. DoorDash, Instacart and Grab are mostly delivery, so investors see them as safer from AV disruption.</li>
+    </ul>
+    <p>Our view: a 40–50% discount to delivery peers is too wide for a company whose delivery business alone (about $4.2B of yearly segment profit) would be worth over $70B at DoorDash-like multiples.</p>
+    <div class="chart-grid">
+      <div class="chart-box" data-chart="scatter" data-title="Revenue growth vs forward P/E (bubble = market cap)"><div class="ct">Growth vs Forward P/E <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Uber plotted at bookings growth (20%) and reported revenue growth (10%).</div></div>
+      <div class="chart-box" data-chart="fcfm" data-title="FCF margin and net margin vs peers (%)"><div class="ct">FCF &amp; Net Margin vs Peers (%) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">stockanalysis.com TTM. Lyft net margin excluded (tax benefit).</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 10 -->
+<section class="card" id="s10">
+  <div class="card-h"><div class="badge">10</div><h2>First-Principles KPIs</h2><span class="chev">▾</span></div>
+  <div class="card-b">
+    <p>Five numbers tell us early whether the thesis is working, before the stock price does.</p>
+    <ol style="margin:8px 0 8px 22px">
+      <li><b>Trips and MAPCs (network health).</b> Trips +16% on MAPCs +14% in Q3. <i>Thesis floor:</i> trips growing at least 13%. A drop below 10% in US cities with large Waymo fleets would be the first real sign of disintermediation.</li>
+      <li><b>Adjusted EBITDA as % of bookings (pricing power).</b> 5.0% in Q3, a record. <i>Thesis floor:</i> holding above 4.8% through the incentive push in Q4'26–Q1'27.</li>
+      <li><b>TTM FCF per share (what owners actually get).</b> $5.09, +25% YoY. <i>Thesis floor:</i> +15% a year until the Delivery Hero deal closes.</li>
+      <li><b>Uber One members (lock-in).</b> About 55M members, driving over half of Mobility and Delivery bookings. <i>Thesis floor:</i> 65M by end-2027.</li>
+      <li><b>Driverless vehicles on Uber (AV relevance).</b> About 700 by end-2026, more than 2,000 in 2027. <i>Thesis floor:</i> the 2027 target hit, and at least one AV partner besides Waymo running more than 500 cars on Uber.</li>
+    </ol>
+    <div class="chart-grid">
+      <div class="chart-box" data-chart="trips" data-title="Trips (B) and MAPCs (M) by quarter"><div class="ct">Trips &amp; MAPCs <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Uber 8-Ks. Q1'26 derived from reported growth rates.</div></div>
+      <div class="chart-box" data-chart="ebitdaGB" data-title="Adjusted EBITDA as % of gross bookings"><div class="ct">Adj. EBITDA % of Bookings <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Uber 8-Ks. Dashed line = thesis floor 4.8%.</div></div>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-box" data-chart="fcfps" data-title="Trailing-twelve-month FCF per diluted share ($)"><div class="ct">TTM FCF / Share ($) <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">FTA calc. Q4'25 and Q1'26 share counts estimated (~2,100M, ~2,070M).</div></div>
+      <div class="chart-box" data-chart="av" data-title="Uber One members (M) and driverless vehicles on Uber"><div class="ct">Uber One (M) &amp; Driverless Fleet <span class="zoom">click to expand</span></div><div class="cv"><canvas></canvas></div><div class="chart-src">Uber releases and Q3'26 call; 2027 = management target (&gt;2,000).</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 11 -->
+<section class="card" id="s11">
+  <div class="card-h"><div class="badge">11</div><h2>Glossary &amp; Methodology</h2><span class="chev">▾</span></div>
+  <div class="card-b">
+    <div class="gl" id="g-gb"><a class="back" href="#s1">↩ back</a><h4>Gross Bookings (GB)</h4><div class="f">Total dollar value of rides, orders and freight loads, including taxes, tolls and fees, before paying drivers, couriers and merchants</div><p>The best measure of how much activity flows through Uber. Revenue is the slice Uber keeps.</p></div>
+    <div class="gl" id="g-take"><a class="back" href="#s4">↩ back</a><h4>Take Rate</h4><div class="f">Revenue ÷ Gross Bookings</div><p>How much of each dollar spent Uber keeps. Uber's Mobility take rate is roughly 25–30%; Delivery roughly 19%. Changes in accounting (agent vs principal) can move it without changing economics.</p></div>
+    <div class="gl" id="g-cc"><a class="back" href="#s1">↩ back</a><h4>Constant Currency (cc)</h4><div class="f">Growth recalculated using last year's exchange rates</div><p>Removes the effect of the dollar's moves, so you see the real underlying growth.</p></div>
+    <div class="gl" id="g-ebitda"><a class="back" href="#s1">↩ back</a><h4>Adjusted EBITDA</h4><div class="f">Net income + interest + taxes + depreciation &amp; amortization + stock pay + legal reserves + other one-offs</div><p>Uber's main profit measure. It excludes real costs (stock pay, legal reserves), so we also check FCF and non-GAAP EPS.</p></div>
+    <div class="gl" id="g-fcf"><a class="back" href="#s1">↩ back</a><h4>Free Cash Flow (FCF)</h4><div class="f">Operating Cash Flow − Capital Expenditures = $2,639M − $104M = $2,535M (Q3'26)</div><p>The cash left over that can repay debt, buy back stock or fund deals. Hard to fake with accounting.</p></div>
+    <div class="gl" id="g-fcfm"><a class="back" href="#s4">↩ back</a><h4>FCF Margin</h4><div class="f">FCF ÷ Revenue = $10.42B ÷ $56.53B = 18.4%</div><p>How much of each revenue dollar turns into free cash.</p></div>
+    <div class="gl" id="g-fcfy"><a class="back" href="#s1">↩ back</a><h4>FCF Yield</h4><div class="f">TTM FCF ÷ Market Cap = $10.42B ÷ $123.5B = 8.4%</div><p>Like an earnings yield on cash. Compare with the 10-year Treasury (about 4%) or the S&amp;P 500 (about 3%).</p></div>
+    <div class="gl" id="g-pe"><a class="back" href="#s1">↩ back</a><h4>P/E Ratio (trailing &amp; forward)</h4><div class="f">Price ÷ EPS · Forward uses next year's estimated EPS ($60.55 ÷ $4.61 = 13.1×)</div><p>How many years of current earnings you pay for. Uber's GAAP EPS swings with investment write-downs, so non-GAAP EPS is more useful here.</p></div>
+    <div class="gl" id="g-ps"><a class="back" href="#s2">↩ back</a><h4>P/S Ratio</h4><div class="f">Market Cap ÷ TTM Revenue = $123.5B ÷ $56.5B = 2.2×</div><p>Useful for companies with thin or noisy earnings. Less useful for Uber because accounting changes depress revenue.</p></div>
+    <div class="gl" id="g-psscale"><a class="back" href="#s2">↩ back</a><h4>FTA P/S Sentiment Scale</h4><div class="f">&gt;30 Euphoric · &gt;18 Excited · &gt;8 Optimistic · 4–8 Aware · &lt;4 Cautious · &lt;2 Pessimistic</div><p>A quick read on how much optimism is priced in. Uber at 2.2× is "Cautious," near "Pessimistic."</p></div>
+    <div class="gl" id="g-ev"><a class="back" href="#s1">↩ back</a><h4>Enterprise Value (EV)</h4><div class="f">Market Cap + Debt − Unrestricted Cash = $123.5B + $17.7B − $10.1B ≈ $131B</div><p>What it would cost to buy the whole company, debt included.</p></div>
+    <div class="gl" id="g-evebitda"><a class="back" href="#s2">↩ back</a><h4>EV/EBITDA</h4><div class="f">EV ÷ TTM Adj. EBITDA = $131B ÷ $10.75B = 12.2×</div><p>Compares companies with different debt levels on a like-for-like profit basis.</p></div>
+    <div class="gl" id="g-netdebt"><a class="back" href="#s1">↩ back</a><h4>Net Debt</h4><div class="f">Total Debt − Unrestricted Cash &amp; ST Investments ≈ $17.7B − $10.1B = $7.6B</div><p>Excludes $8.8B of restricted insurance investments. About 0.7× EBITDA today, likely about 1.4× after Delivery Hero.</p></div>
+    <div class="gl" id="g-sbc"><a class="back" href="#s2">↩ back</a><h4>Stock-Based Compensation (SBC)</h4><div class="f">Employee pay in shares/options; Uber ≈ $2.1–2.2B/yr ≈ 3.8% of revenue</div><p>A real cost to shareholders through dilution. Uber's buybacks have more than offset it.</p></div>
+    <div class="gl" id="g-tam"><a class="back" href="#s2">↩ back</a><h4>TAM (Total Addressable Market)</h4><div class="f">Total yearly spending on the problem a company solves</div><p>Shows how much room is left to grow.</p></div>
+    <div class="gl" id="g-cagr"><a class="back" href="#s2">↩ back</a><h4>CAGR</h4><div class="f">(End ÷ Start)^(1/years) − 1 · e.g., ($52.0B ÷ $11.1B)^(1/5) − 1 ≈ 36%</div><p>The smooth yearly growth rate that links two values.</p></div>
+    <div class="gl" id="g-oplev"><a class="back" href="#s4">↩ back</a><h4>Operating Leverage</h4><div class="f">Profit growth % ÷ Revenue (or bookings) growth %</div><p>When fixed costs grow slower than sales, profit grows faster than sales. Uber: segment profit +27–30% on bookings +20%.</p></div>
+    <div class="gl" id="g-liquidity"><a class="back" href="#s3">↩ back</a><h4>Marketplace Liquidity</h4><div class="f">Probability a request is matched quickly at a fair price</div><p>The core asset of any two-sided marketplace. More riders bring more drivers, which brings shorter waits, which brings more riders.</p></div>
+    <div class="gl" id="g-trs"><a class="back" href="#s3">↩ back</a><h4>Total Return Swap</h4><div class="f">Derivative that gives the economic return of a stock without owning it</div><p>Uber used them to build economic exposure to Delivery Hero ahead of its bid.</p></div>
+    <div class="gl" id="g-current"><a class="back" href="#s4">↩ back</a><h4>Current Ratio</h4><div class="f">Current Assets ÷ Current Liabilities = $17,869M ÷ $14,506M = 1.23×</div><p>Short-term liquidity. Marketplaces run near 1× because they hold customer cash before paying it out.</p></div>
+    <div class="gl" id="g-10b5"><a class="back" href="#s2">↩ back</a><h4>10b5-1 Plan</h4><div class="f">Pre-scheduled insider trades set while not holding inside information</div><p>Planned sales say little. Open-market purchases, like the CEO's $10M buy, say a lot more.</p></div>
+    <div class="gl" id="g-short"><a class="back" href="#s2">↩ back</a><h4>Short Interest</h4><div class="f">Shares sold short ÷ Float</div><p>How crowded the bet against a stock is. About 2.3% for Uber, which is low.</p></div>
+    <div class="gl" id="g-pw"><a class="back" href="#s6">↩ back</a><h4>Probability-Weighted Target</h4><div class="f">Σ (Scenario price × probability) · 1-yr: 0.25×$92 + 0.50×$74 + 0.25×$45 = $71.25</div><p>The expected value across bull, base and bear. Each scenario price = projected non-GAAP EPS × an assumed P/E.</p></div>
+    <div class="gl" id="g-cred"><a class="back" href="#s5">↩ back</a><h4>Credibility Score</h4><div class="f">10 = clear beat · 7–9 = met/beat with caveat · 4–6 = mixed · &lt;4 = miss</div><p>Our judgment of how reliably management delivers what it guides, including what it leaves out.</p></div>
+    <div class="gl" id="g-method"><a class="back" href="#s1">↩ back</a><h4>Methodology &amp; Sources</h4><p><b>Primary:</b> Uber 8-K earnings releases (Q4'24–Q3'26), the Q2 and Q3 2026 10-Qs (including the Delivery Hero agreement), the FY2025 10-K and the Q3'26 earnings call. <b>Market data:</b> Tradier quotes and price history (Dec 10, 2026 close); stockanalysis.com statistics; Yahoo Finance and arincen consensus estimates. <b>Secondary:</b> Zacks, StockStory, Earnings Whispers, Chartrow (Form 4), TechCrunch, InsideEVs, Axios, TheNextWeb, Bloomberg Law, Unusual Whales, Quiver, MarketScreener, TIKR. 2025 guidance ranges are taken from Uber's prior-quarter outlooks. Forward figures are FTA estimates unless labeled consensus. Peer market caps are approximate. Not investment advice.</p></div>
+  </div>
+</section>
+
+<div class="foot">FTA Research · Foundational Trading Academy · UBER Investment Report · Dec 10, 2026<br>For educational purposes only. Not a recommendation to buy or sell any security. Data may contain errors; verify against primary filings.</div>
+</div>
+</main>
+</div>
+
+<div class="modal" id="modal"><div class="modal-box"><button class="modal-close" id="mclose" aria-label="Close">×</button><h4 id="mtitle"></h4><div class="modal-cv"><canvas id="mcanvas"></canvas></div></div></div>
+
+<script>
+const G='#145A22',DG='#0A3A14',GOLD='#FCC55B',GD='#e0a838',RED='#a8341f',MUT='#5d6155',FOR='#243D27';
+Chart.defaults.font.family="'Quicksand',sans-serif";Chart.defaults.font.size=11;Chart.defaults.color=MUT;
+Chart.defaults.plugins.legend.labels.boxWidth=10;Chart.defaults.maintainAspectRatio=false;
+const Q8=["Q4'24","Q1'25","Q2'25","Q3'25","Q4'25","Q1'26","Q2'26","Q3'26"];
+const noLeg={plugins:{legend:{display:false}}};
+const cfg={
+ gbAnnual:{type:'bar',data:{labels:['FY21','FY22','FY23','FY24','FY25','FY26E'],datasets:[{label:'Gross bookings ($B)',data:[90.4,115.4,137.9,162.8,193.5,235.8],backgroundColor:[G,G,G,G,G,GOLD]},{label:'Revenue ($B)',data:[17.5,31.9,37.3,44.0,52.0,57.9],backgroundColor:[FOR,FOR,FOR,FOR,FOR,GD]}]}},
+ mcap:{type:'bar',data:{labels:['UBER','DASH','CART','GRAB','LYFT'],datasets:[{label:'Market cap ($B)',data:[123.5,71.5,14.4,11.0,6.2],backgroundColor:[GOLD,G,G,G,FOR]}]},options:{plugins:{legend:{display:false}},scales:{y:{type:'logarithmic'}}}},
+ price:{type:'line',data:{labels:["Dec'24","Jan'25","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec","Jan'26","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec*"],datasets:[{label:'Monthly close ($)',data:[60.32,66.85,76.01,72.86,81.01,84.16,93.30,87.75,93.75,97.97,96.50,87.54,81.71,80.05,75.42,71.93,74.61,70.40,72.16,70.36,75.65,68.51,65.25,65.84,60.55],borderColor:G,backgroundColor:'rgba(20,90,34,.1)',fill:true,tension:.25,pointRadius:2},{label:'CEO buy $70.96',data:Array(25).fill(70.96),borderColor:GOLD,borderDash:[6,4],pointRadius:0}]}},
+ pe:{type:'bar',data:{labels:['GAAP TTM','Non-GAAP TTM','FY26E','FY27 cons.','FY28 cons.'],datasets:[{label:'P/E (×)',data:[35.8,19.4,17.9,13.1,10.8],backgroundColor:[RED,GD,GD,G,G]}]},options:noLeg},
+ insider:{type:'bar',data:{labels:['Khosrowshahi (CEO)','Macdonald (COO)','Hazelbaker','West (CLO)'],datasets:[{label:'$M (+buy / −sell)',data:[10.0,5.3,-2.0,-2.5],backgroundColor:c=>c.raw>=0?G:RED}]},options:{indexAxis:'y',plugins:{legend:{display:false}}}},
+ analyst:{type:'bar',data:{labels:['Stifel','MoffettNathanson','Wells Fargo','Consensus','Median','Citi','Arete','Street high','Price'],datasets:[{label:'Target ($)',data:[70,82,95,98.16,100,105,125,150,60.55],backgroundColor:[G,G,G,GD,GD,G,G,G,RED]}]},options:{indexAxis:'y',plugins:{legend:{display:false}}}},
+ gbQ:{type:'bar',data:{labels:Q8,datasets:[{label:'Gross bookings ($B)',data:[44.2,42.8,46.8,49.7,54.1,53.7,58.0,59.8],backgroundColor:G,yAxisID:'y'},{label:'YoY % (reported)',type:'line',data:[18,14,17,21,22,25,24,20],borderColor:GOLD,backgroundColor:GOLD,yAxisID:'y1',tension:.3}]},options:{scales:{y:{beginAtZero:true},y1:{position:'right',grid:{display:false},min:0,max:30}}}},
+ seg:{type:'doughnut',data:{labels:['Mobility','Delivery','Freight'],datasets:[{data:[29.5,28.5,1.8],backgroundColor:[G,GOLD,FOR],borderColor:'#fff'}]},options:{plugins:{legend:{position:'right'}},cutout:'58%'}},
+ revAnnual:{type:'bar',data:{labels:['FY16','FY17','FY18','FY19','FY20','FY21','FY22','FY23','FY24','FY25'],datasets:[{label:'Revenue ($B)',data:[3.8,7.9,11.3,14.1,11.1,17.5,31.9,37.3,44.0,52.0],backgroundColor:G}]},options:noLeg},
+ revQ:{type:'bar',data:{labels:Q8,datasets:[{label:'Revenue ($B)',data:[11.96,11.53,12.65,13.47,14.37,13.20,14.19,14.77],backgroundColor:'rgba(20,90,34,.75)',yAxisID:'y'},{label:'Mobility+Delivery segment profit ($B)',type:'line',data:[null,2.26,2.50,2.68,null,2.99,3.27,3.42],borderColor:GOLD,backgroundColor:GOLD,yAxisID:'y1',spanGaps:true,tension:.3}]},options:{scales:{y:{beginAtZero:true},y1:{position:'right',grid:{display:false},min:0,max:4}}}},
+ cf:{type:'bar',data:{labels:Q8,datasets:[{label:'Operating CF ($B)',data:[1.75,2.32,2.56,2.33,2.88,2.35,2.86,2.64],backgroundColor:G},{label:'Free CF ($B)',data:[1.71,2.25,2.48,2.23,2.81,2.29,2.79,2.54],backgroundColor:GOLD}]}},
+ buyback:{type:'bar',data:{labels:["Q1'25","Q2'25","Q3'25","Q1'26","Q2'26","Q3'26"],datasets:[{label:'Buybacks ($B)',data:[1.79,1.36,1.46,3.01,0.52,0.75],backgroundColor:G,yAxisID:'y'},{label:'Diluted shares (M)',type:'line',data:[null,2125.6,2124.4,null,2050.2,2050.3],borderColor:RED,backgroundColor:RED,yAxisID:'y1',spanGaps:true}]},options:{scales:{y:{beginAtZero:true},y1:{position:'right',grid:{display:false},min:2000,max:2150}}}},
+ margin:{type:'line',data:{labels:Q8,datasets:[{label:'Adj. EBITDA % of GB',data:[4.2,4.4,4.5,4.5,4.6,4.6,4.9,5.0],borderColor:G,backgroundColor:G,tension:.3,yAxisID:'y'},{label:'Non-GAAP op. inc. % of GB',data:[3.0,3.1,3.3,3.4,3.5,3.5,3.7,3.9],borderColor:GOLD,backgroundColor:GOLD,tension:.3,yAxisID:'y'},{label:'FCF % of revenue',data:[14.3,19.5,19.6,16.6,19.5,17.3,19.7,17.2],borderColor:RED,backgroundColor:RED,tension:.3,yAxisID:'y1'}]},options:{scales:{y:{min:2,max:6},y1:{position:'right',grid:{display:false},min:10,max:25}}}},
+ segop:{type:'bar',data:{labels:['Mob Q1','Mob Q2','Mob Q3','Del Q1','Del Q2','Del Q3'],datasets:[{label:'2025 ($B)',data:[1.587,1.729,1.864,0.671,0.766,0.811],backgroundColor:'rgba(36,61,39,.35)'},{label:'2026 ($B)',data:[2.029,2.215,2.362,0.961,1.055,1.057],backgroundColor:G}]}},
+ beat:{type:'bar',data:{labels:[...Q8,"Q4'26G"],datasets:[{label:'Guide high ($B)',data:[1.88,1.89,2.12,2.29,2.51,2.47,2.80,2.96,3.23],backgroundColor:'rgba(36,61,39,.35)'},{label:'Actual ($B)',data:[1.84,1.87,2.12,2.26,2.49,2.48,2.82,2.96,null],backgroundColor:G}]},options:{scales:{y:{min:1.5}}}},
+ events:{type:'bar',data:{labels:['Q4 print (Feb 4)','Q1 print (May 6)','DH bid (May 22)','Waymo exit (Jul 24)','Q2 print (Aug 5)','Moffett cut (Dec 8)'],datasets:[{label:'1-day move %',data:[-5.2,8.0,-2.4,-4.0,-5.3,-3.1],backgroundColor:c=>c.raw>=0?G:RED}]},options:noLeg},
+ scen:{type:'bar',data:{labels:['1-Year','3-Year','5-Year'],datasets:[{label:'Bull',data:[92,150,230],backgroundColor:G},{label:'Base',data:[74,105,135],backgroundColor:GOLD},{label:'Bear',data:[45,48,40],backgroundColor:RED},{label:'Current $60.55',type:'line',data:[60.55,60.55,60.55],borderColor:DG,borderDash:[6,4],pointRadius:0}]}},
+ pw:{type:'bar',data:{labels:['Price now','PW 1-Yr','Street PT','PW 3-Yr','PW 5-Yr'],datasets:[{label:'$ per share',data:[60.55,71.25,98.16,102,130.25],backgroundColor:[RED,GOLD,FOR,G,G]}]},options:noLeg},
+ scatter:{type:'bubble',data:{datasets:[{label:'UBER (bookings)',data:[{x:20,y:13.1,r:16}],backgroundColor:GOLD,borderColor:GD},{label:'UBER (revenue)',data:[{x:10,y:13.1,r:16}],backgroundColor:'rgba(252,197,91,.35)',borderColor:GD},{label:'DASH',data:[{x:34,y:24.8,r:12}],backgroundColor:'rgba(20,90,34,.55)'},{label:'CART',data:[{x:17,y:23.6,r:6}],backgroundColor:'rgba(20,90,34,.55)'},{label:'GRAB',data:[{x:27,y:20.6,r:6}],backgroundColor:'rgba(36,61,39,.55)'},{label:'LYFT',data:[{x:8,y:7.8,r:5}],backgroundColor:'rgba(168,52,31,.5)'}]},options:{scales:{x:{title:{display:true,text:'Growth YoY %'},min:0,max:40},y:{title:{display:true,text:'Forward P/E'},min:0}}}},
+ fcfm:{type:'bar',data:{labels:['UBER','DASH','CART','GRAB','LYFT'],datasets:[{label:'FCF margin %',data:[18.4,15.8,29.5,0.6,16.3],backgroundColor:G},{label:'Net margin %',data:[6.1,6.2,12.1,14.8,null],backgroundColor:GOLD}]}},
+ trips:{type:'bar',data:{labels:Q8,datasets:[{label:'Trips (B)',data:[3.07,3.04,3.27,3.51,3.75,3.65,3.87,4.06],backgroundColor:G,yAxisID:'y'},{label:'MAPCs (M)',type:'line',data:[171,170,180,189,202,199,208,215],borderColor:GOLD,backgroundColor:GOLD,yAxisID:'y1',tension:.3}]},options:{scales:{y:{beginAtZero:true},y1:{position:'right',grid:{display:false},min:150,max:230}}}},
+ ebitdaGB:{type:'line',data:{labels:Q8,datasets:[{label:'Adj. EBITDA % of GB',data:[4.2,4.4,4.5,4.5,4.6,4.6,4.9,5.0],borderColor:G,backgroundColor:'rgba(20,90,34,.12)',fill:true,tension:.3},{label:'Thesis floor 4.8%',data:Array(8).fill(4.8),borderColor:RED,borderDash:[6,4],pointRadius:0}]},options:{scales:{y:{min:3.8,max:5.3}}}},
+ fcfps:{type:'bar',data:{labels:["Q3'25","Q4'25","Q1'26","Q2'26","Q3'26"],datasets:[{label:'TTM FCF / diluted share ($)',data:[4.08,4.65,4.74,4.94,5.09],backgroundColor:[FOR,G,G,G,GOLD]}]},options:{plugins:{legend:{display:false}},scales:{y:{min:3}}}},
+ av:{type:'bar',data:{labels:["Q4'24","Q1'26","Q3'26","YE'26 tgt","2027 tgt"],datasets:[{label:'Uber One members (M)',data:[30,50,55,null,null],backgroundColor:G,yAxisID:'y'},{label:'Driverless vehicles on Uber',data:[null,null,null,700,2000],backgroundColor:GOLD,yAxisID:'y1'}]},options:{scales:{y:{beginAtZero:true,title:{display:true,text:'Members (M)'}},y1:{position:'right',grid:{display:false},beginAtZero:true,title:{display:true,text:'Vehicles'}}}}}
+};
+function build(key,canvas){const c=cfg[key];const d={type:c.type,data:{labels:c.data.labels,datasets:c.data.datasets.map(ds=>Object.assign({},ds))},options:Object.assign({responsive:true,maintainAspectRatio:false},c.options||{})};return new Chart(canvas,d);}
+document.querySelectorAll('.chart-box').forEach(b=>{const k=b.dataset.chart;if(cfg[k])build(k,b.querySelector('canvas'));});
+let mChart=null;const modal=document.getElementById('modal');
+document.querySelectorAll('.chart-box').forEach(b=>b.addEventListener('click',e=>{if(e.target.tagName==='A')return;const k=b.dataset.chart;if(!cfg[k])return;document.getElementById('mtitle').textContent=b.dataset.title||k;modal.classList.add('open');if(mChart)mChart.destroy();mChart=build(k,document.getElementById('mcanvas'));}));
+function closeM(){modal.classList.remove('open');if(mChart){mChart.destroy();mChart=null;}}
+document.getElementById('mclose').onclick=closeM;modal.addEventListener('click',e=>{if(e.target===modal)closeM();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM();});
+document.querySelectorAll('.card-h').forEach(h=>h.addEventListener('click',e=>{if(e.target.tagName==='A')return;h.parentElement.classList.toggle('collapsed');}));
+document.querySelectorAll('a[href^="#g-"]').forEach(a=>a.addEventListener('click',()=>{const t=document.querySelector(a.getAttribute('href'));if(t){const c=t.closest('.card');if(c)c.classList.remove('collapsed');}}));
+</script>
+</body>
+</html>
